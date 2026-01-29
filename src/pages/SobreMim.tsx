@@ -1,9 +1,10 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import danielNightCity from "@/assets/daniel-night-city.png";
 import { Target, Handshake, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
+
+const patriciaPortrait = new URL("../assets/patricia-portrait.png?w=600&format=webp&quality=80", import.meta.url).href;
 
 const SobreMim = () => {
   return (
@@ -24,8 +25,8 @@ const SobreMim = () => {
                 >
                   <div className="relative">
                     <img
-                      src={danielNightCity}
-                      alt="Daniel Escaroupa"
+                      src={patriciaPortrait}
+                      alt="Patrícia Fava"
                       className="w-full max-w-lg mx-auto lg:mx-0 rounded-lg shadow-2xl"
                     />
                   </div>
@@ -44,7 +45,7 @@ const SobreMim = () => {
 
                   <div className="space-y-6 text-cream/85 leading-relaxed text-lg">
                     <p>
-                      Chamo-me Daniel Escaroupa, sou um consultor imobiliário focado em ajudar pessoas a comprar e vender imóveis com segurança, transparência e tranquilidade.
+                      Chamo-me Patrícia Fava, sou consultora imobiliária na RE/MAX Vanguard em Portimão e lidero a equipa Fava do Lar.
                     </p>
                     
                     <p>
@@ -52,7 +53,7 @@ const SobreMim = () => {
                     </p>
 
                     <p>
-                      Ao longo do meu percurso desenvolvi uma abordagem assente na análise, na comunicação e na negociação estratégica, para que cada decisão seja tomada com confiança.
+                      Com experiência no mercado imobiliário algarvio, desenvolvi uma abordagem assente na análise, na comunicação e na negociação estratégica, para que cada decisão seja tomada com confiança.
                     </p>
 
                     <p>
@@ -73,10 +74,10 @@ const SobreMim = () => {
             <div className="container mx-auto px-6">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
                 {[
-                  { value: "500+", label: "Imóveis Vendidos" },
-                  { value: "Nº1", label: "em Coimbra" },
-                  { value: "5x", label: "Club Platinum" },
-                  { value: "+1.5M", label: "em Comissões" },
+                  { value: "Algarve", label: "Região de Atuação" },
+                  { value: "Portimão", label: "Base de Operações" },
+                  { value: "5★", label: "Avaliação Google" },
+                  { value: "Vanguard", label: "RE/MAX" },
                 ].map((stat, index) => (
                   <motion.div
                     key={index}
@@ -85,7 +86,7 @@ const SobreMim = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
-                    <p className="text-5xl lg:text-6xl font-sans font-bold text-navy mb-2">{stat.value}</p>
+                    <p className="text-4xl lg:text-5xl font-sans font-bold text-navy mb-2">{stat.value}</p>
                     <p className="text-navy/70">{stat.label}</p>
                   </motion.div>
                 ))}

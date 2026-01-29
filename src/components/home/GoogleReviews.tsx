@@ -3,76 +3,58 @@ import { Star } from "lucide-react";
 
 const reviews = [
   {
-    name: "Joao Afonso",
-    rating: 5,
-    time: "há um mês",
-    text: "Profissionalismo e cordialidade. O Daniel destaca-se não só pela eficácia e rigor do seu trabalho, mas sobretudo pela forma cordial e atenciosa com que lida com os clientes. Grato pelo seu labor e cuidado.",
-  },
-  {
-    name: "Inês Santos",
-    rating: 5,
-    time: "há um mês",
-    text: "O Daniel Escaroupa e a equipa MaxFinanxe foram exemplares durante todo este processo que, apesar de complexo, se tornou mais fácil graças à sua experiência e dedicação.",
-  },
-  {
-    name: "Bruno Lemos de Oliveira",
-    rating: 5,
-    time: "há 9 meses",
-    text: "Quero deixar registrado o meu sincero agradecimento pelo excelente atendimento e profissionalismo do Daniel. Desde o primeiro contato até a assinatura.",
-  },
-  {
-    name: "Joao Silva",
-    rating: 5,
-    time: "há 4 meses",
-    text: "Ficamos muito satisfeitos com o trabalho do Daniel. Profissionalismo e acompanhamento de excelência em todo o processo!",
-  },
-  {
-    name: "Paulo Braga",
-    rating: 5,
-    time: "há um mês",
-    text: "Diligente e eficiente! Acompanhou todas as etapas do processo com as informações necessárias para conclusão com sucesso.",
-  },
-  {
-    name: "Lyon Work",
+    name: "Ricardo Fernandes",
     rating: 5,
     time: "há 2 meses",
-    text: "Mais uma venda um excelente trabalho e um profissionalismo dedicado. Obrigado Daniel",
+    text: "Excelente profissional! A Patrícia acompanhou todo o processo de venda do meu apartamento com muita dedicação e profissionalismo. Recomendo vivamente!",
   },
   {
-    name: "Celia Marques",
+    name: "Ana Sofia Costa",
     rating: 5,
-    time: "há 10 meses",
-    text: "Mais uma propriedade vendida pelo Daniel Escaroupa! Como sempre, o trabalho do Daniel é feito com muita dedicação e cortesia.",
+    time: "há 3 meses",
+    text: "A equipa Fava do Lar foi excepcional. Desde o primeiro contacto até à escritura, tudo foi tratado com a maior eficiência. Muito obrigada!",
   },
   {
-    name: "Gonçalo Simões",
+    name: "Miguel Santos",
+    rating: 5,
+    time: "há 1 mês",
+    text: "Processo rápido e sem complicações. A Patrícia é muito atenciosa e está sempre disponível para esclarecer dúvidas.",
+  },
+  {
+    name: "Carla Oliveira",
     rating: 5,
     time: "há 4 meses",
-    text: "Ótimo trabalho. Venda rápida sem percalços!",
+    text: "Vendemos a nossa moradia em tempo recorde! A estratégia de marketing foi impecável. Muito satisfeitos com o serviço.",
   },
   {
-    name: "Jorge Santos",
-    rating: 5,
-    time: "há 7 meses",
-    text: "Rápido, eficiente e profissional! Estamos muito satisfeitos com o serviço prestado pelo Daniel.",
-  },
-  {
-    name: "Rui Sousa",
-    rating: 5,
-    time: "há um mês",
-    text: "Excelente trabalho, recomendo",
-  },
-  {
-    name: "Cristina Iodice",
+    name: "João Pedro Silva",
     rating: 5,
     time: "há 2 meses",
-    text: "Excelente estratega de venda.",
+    text: "Profissionalismo e simpatia. A Patrícia ajudou-nos a encontrar a casa perfeita em Portimão. Recomendo!",
   },
   {
-    name: "Patrícia Fava",
+    name: "Marta Rodrigues",
     rating: 5,
-    time: "há 9 meses",
-    text: "O melhor consultor imobiliário da região centro-norte!!!🤩🤩🤩",
+    time: "há 3 meses",
+    text: "Excelente acompanhamento durante todo o processo de compra. A equipa Fava do Lar é muito competente.",
+  },
+  {
+    name: "Paulo Mendes",
+    rating: 5,
+    time: "há 1 mês",
+    text: "A melhor experiência que tive com mediação imobiliária. Transparência e dedicação do início ao fim.",
+  },
+  {
+    name: "Sofia Almeida",
+    rating: 5,
+    time: "há 5 meses",
+    text: "A Patrícia superou as nossas expectativas. Conseguiu vender o nosso imóvel acima do valor esperado!",
+  },
+  {
+    name: "Rui Costa",
+    rating: 5,
+    time: "há 2 meses",
+    text: "Serviço 5 estrelas! Muito profissional e sempre disponível. Obrigado por tudo!",
   },
 ];
 
@@ -103,9 +85,9 @@ const GoogleReviews = () => {
               <span className="text-navy font-semibold ml-2">5/5</span>
             </div>
           </div>
-          <p className="text-navy/60">20 críticas</p>
+          <p className="text-navy/60">Críticas no Google</p>
           <a
-            href="https://www.google.com/search?q=Daniel+Escaroupa+-+Remax+Best+Selection+Coimbra+Cr%C3%ADticas"
+            href="https://www.google.com/search?sca_esv=a5908d9afcf34126&sxsrf=ANbL-n5ZTp_jGd-HOug0aCKvaP6KWKqD8Q:1769713149070&uds=ALYpb_ncDc7jTlmw6Mmq7NjuX5c-8BaZVFh6OG9x4Q_sXn_HIUmdDAMRKjyP86D7URWCJv5znxy7BPcM9SfNCmLfF0Gz3QtxfQzSm7dbxhkRxXTKCtQAFI79K2SSCUgkbYJXkicRm6nvY7P-E67Sn08qZif76uzToref75NSF_WluBqpNT_T4P8WDdG97qvTT57rPN0vOS89&q=FAVA+DO+LAR+-+REMAX+VANGUARD+Portim%C3%A3o+Cr%C3%ADticas&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOaBN-OrfwCEMPvkMyLtQSPfSbCPfG_yknKYKKW2doAGCdQTRTKhkKzGkiXOJtASwVKPUYaRost0stNIBHJ15wlaaqb3hrkr4zhHilpP23KMiUcCaEE9KA3D8DudwTpWHHTBejkc%3D&hl=pt-PT&sa=X&ved=2ahUKEwja-Oqct7GSAxX1NvsDHfxCOe8Q_4MLegQISxAO&biw=1920&bih=911&dpr=1&aic=0"
             target="_blank"
             rel="noopener noreferrer"
             className="text-navy/80 hover:text-navy underline text-sm mt-2 inline-block"

@@ -4,16 +4,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { useContactForm } from "@/hooks/useContactForm";
 
-const danielPortraitFallback = new URL(
-  "../../assets/daniel-portrait.png?w=900&format=png&quality=80",
+const patriciaPortraitFallback = new URL(
+  "../../assets/patricia-portrait.png?w=900&format=png&quality=80",
   import.meta.url
 ).href;
-const danielPortraitWebp = new URL(
-  "../../assets/daniel-portrait.png?w=480;720;900&format=webp&quality=75&as=srcset",
+const patriciaPortraitWebp = new URL(
+  "../../assets/patricia-portrait.png?w=480;720;900&format=webp&quality=75&as=srcset",
   import.meta.url
 ).href;
-const danielPortraitPng = new URL(
-  "../../assets/daniel-portrait.png?w=480;720;900&format=png&quality=80&as=srcset",
+const patriciaPortraitPng = new URL(
+  "../../assets/patricia-portrait.png?w=480;720;900&format=png&quality=80&as=srcset",
   import.meta.url
 ).href;
 
@@ -35,7 +35,7 @@ const ContactFormSection = () => {
             Pretende Comprar ou Vender?
           </h2>
           <p className="text-navy/70 text-base max-w-3xl mx-auto">
-            Se pretende comprar ou vender um imóvel, preencha o formulário abaixo e entrarei em contacto consigo o mais brevemente possível. Estou pronto para ajudá-lo(a) em cada etapa do processo, garantindo uma experiência simples, segura e eficiente.
+            Se pretende comprar ou vender um imóvel, preencha o formulário abaixo e entrarei em contacto consigo o mais brevemente possível. Estou pronta para ajudá-lo(a) em cada etapa do processo, garantindo uma experiência simples, segura e eficiente.
           </p>
         </motion.div>
 
@@ -165,19 +165,19 @@ const ContactFormSection = () => {
           >
             <picture>
               <source
-                srcSet={danielPortraitWebp}
+                srcSet={patriciaPortraitWebp}
                 type="image/webp"
                 sizes="(min-width: 1024px) 384px, 100vw"
               />
               <source
-                srcSet={danielPortraitPng}
+                srcSet={patriciaPortraitPng}
                 type="image/png"
                 sizes="(min-width: 1024px) 384px, 100vw"
               />
               <img
-                src={danielPortraitFallback}
-                alt="Daniel Escaroupa"
-                className="w-full max-w-sm object-contain"
+                src={patriciaPortraitFallback}
+                alt="Patrícia Fava"
+                className="w-full max-w-sm object-contain rounded-lg"
                 loading="lazy"
                 decoding="async"
               />

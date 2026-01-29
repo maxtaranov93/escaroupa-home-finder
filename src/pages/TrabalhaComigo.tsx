@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 
-const danielPortrait = new URL("../assets/daniel-portrait.png?w=400&format=webp&quality=80", import.meta.url).href;
+const patriciaPortrait = new URL("../assets/patricia-portrait.png?w=400&format=webp&quality=80", import.meta.url).href;
+
 const TrabalhaComigo = () => {
   const { formData, isSubmitting, handleChange, handleRadioChange, handleCheckboxChange, handleSubmit } = useApplicationForm();
 
@@ -73,8 +74,8 @@ const TrabalhaComigo = () => {
               >
                 <div className="shrink-0">
                   <img 
-                    src={danielPortrait} 
-                    alt="Daniel Escaroupa" 
+                    src={patriciaPortrait} 
+                    alt="Patrícia Fava" 
                     className="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover object-top border-4 border-gold shadow-lg"
                   />
                 </div>

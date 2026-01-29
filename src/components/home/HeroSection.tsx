@@ -1,46 +1,26 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-const remaxLogo = new URL("../../assets/remax-logo.png?w=96&format=webp&quality=72", import.meta.url).href;
+const remaxVanguardLogo = new URL("../../assets/remax-vanguard-logo.png?w=200&format=webp&quality=80", import.meta.url).href;
 
-const heroBgFallback = new URL(
-  "../../assets/daniel-hero-bg.png?w=1920&format=png&quality=80",
-  import.meta.url
-).href;
-const heroBgWebp = new URL(
-  "../../assets/daniel-hero-bg.png?w=768;1280;1920&format=webp&quality=75&as=srcset",
-  import.meta.url
-).href;
-const heroBgPng = new URL(
-  "../../assets/daniel-hero-bg.png?w=768;1280;1920&format=png&quality=80&as=srcset",
+const heroBg = new URL(
+  "../../assets/patricia-hero-bg.svg",
   import.meta.url
 ).href;
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-end justify-center overflow-hidden pb-20 sm:pb-28 md:pb-32">
-      {/* Background Image - responsive + compressed */}
+      {/* Background Image - SVG hero */}
       <div className="absolute inset-0">
-        <picture>
-          <source
-            srcSet={heroBgWebp}
-            type="image/webp"
-            sizes="100vw"
-          />
-          <source
-            srcSet={heroBgPng}
-            type="image/png"
-            sizes="100vw"
-          />
-          <img
-            src={heroBgFallback}
-            alt=""
-            className="w-full h-full object-cover object-[center_top] md:object-top"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
+        <img
+          src={heroBg}
+          alt=""
+          className="w-full h-full object-cover object-[center_top] md:object-top"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
       
       {/* Overlay */}
@@ -55,7 +35,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Daniel Escaroupa
+            Patrícia Fava
           </motion.h1>
           
           <motion.p 
@@ -64,10 +44,10 @@ const HeroSection = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Nº1 em Coimbra
+            Fava do Lar
           </motion.p>
 
-          {/* RE/MAX Logo */}
+          {/* RE/MAX Vanguard Logo */}
           <motion.div 
             className="flex items-center justify-center mb-8 md:mb-12"
             initial={{ opacity: 0 }}
@@ -75,9 +55,9 @@ const HeroSection = () => {
             transition={{ duration: 0.4, delay: 0.3 }}
           >
             <img 
-              src={remaxLogo} 
-              alt="RE/MAX Best Selection" 
-              className="h-12 sm:h-14 md:h-16 w-auto"
+              src={remaxVanguardLogo} 
+              alt="RE/MAX Vanguard" 
+              className="h-14 sm:h-16 md:h-20 w-auto"
               loading="eager"
             />
           </motion.div>

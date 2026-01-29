@@ -8,18 +8,18 @@ import { useContactForm } from "@/hooks/useContactForm";
 import PageTransition from "@/components/PageTransition";
 import GoogleReviews from "@/components/home/GoogleReviews";
 import GoogleMap from "@/components/home/GoogleMap";
-import { Phone, Instagram, Facebook, Linkedin } from "lucide-react";
-import maxfinanceLogo from "@/assets/maxfinance-logo-white.png";
-const danielPortraitFallback = new URL(
-  "../assets/daniel-portrait.png?w=900&format=png&quality=80",
+import { Phone, Instagram, Facebook } from "lucide-react";
+
+const patriciaPortraitFallback = new URL(
+  "../assets/patricia-portrait.png?w=900&format=png&quality=80",
   import.meta.url
 ).href;
-const danielPortraitWebp = new URL(
-  "../assets/daniel-portrait.png?w=480;720;900&format=webp&quality=75&as=srcset",
+const patriciaPortraitWebp = new URL(
+  "../assets/patricia-portrait.png?w=480;720;900&format=webp&quality=75&as=srcset",
   import.meta.url
 ).href;
-const danielPortraitPng = new URL(
-  "../assets/daniel-portrait.png?w=480;720;900&format=png&quality=80&as=srcset",
+const patriciaPortraitPng = new URL(
+  "../assets/patricia-portrait.png?w=480;720;900&format=png&quality=80&as=srcset",
   import.meta.url
 ).href;
 
@@ -44,7 +44,7 @@ const Contacto = () => {
                   Pretende Comprar ou Vender?
                 </h1>
                 <p className="text-navy/70 text-lg max-w-3xl mx-auto">
-                  Se pretende comprar ou vender um imóvel, preencha o formulário abaixo e entrarei em contacto consigo o mais brevemente possível. Estou pronto para ajudá-lo(a) em cada etapa do processo, garantindo uma experiência simples, segura e eficiente.
+                  Se pretende comprar ou vender um imóvel, preencha o formulário abaixo e entrarei em contacto consigo o mais brevemente possível. Estou pronta para ajudá-lo(a) em cada etapa do processo, garantindo uma experiência simples, segura e eficiente.
                 </p>
               </motion.div>
 
@@ -173,19 +173,19 @@ const Contacto = () => {
                 >
                   <picture>
                     <source
-                      srcSet={danielPortraitWebp}
+                      srcSet={patriciaPortraitWebp}
                       type="image/webp"
                       sizes="(min-width: 1024px) 448px, 100vw"
                     />
                     <source
-                      srcSet={danielPortraitPng}
+                      srcSet={patriciaPortraitPng}
                       type="image/png"
                       sizes="(min-width: 1024px) 448px, 100vw"
                     />
                     <img
-                      src={danielPortraitFallback}
-                      alt="Daniel Escaroupa"
-                      className="w-full max-w-md"
+                      src={patriciaPortraitFallback}
+                      alt="Patrícia Fava"
+                      className="w-full max-w-md rounded-lg"
                       loading="lazy"
                       decoding="async"
                     />
@@ -195,7 +195,7 @@ const Contacto = () => {
             </div>
           </section>
 
-          {/* Credit Section */}
+          {/* Contact Info Section */}
           <section className="bg-navy py-16 md:py-20">
             <div className="container mx-auto px-6">
               <motion.div
@@ -206,60 +206,38 @@ const Contacto = () => {
                 transition={{ duration: 0.6 }}
               >
                 <h2 className="font-sans text-3xl md:text-4xl lg:text-5xl text-cream font-bold mb-6">
-                  Ajuda na Obtenção de Crédito Habitação
+                  Entre em Contacto
                 </h2>
                 <p className="text-cream/80 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
-                  Em parceria com a MaxFinance Best Selection, ajudo-o(a) a obter as melhores condições de crédito habitação — <span className="text-gold font-semibold">totalmente gratuito</span> para si.
+                  Estou disponível para ajudar com a compra, venda ou avaliação do seu imóvel no Algarve.
                 </p>
-                
-                <a
-                  href="https://maxfinance-best-selection.intermediarioscredito.pt/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block hover:opacity-80 transition-opacity mb-6"
-                >
-                  <img
-                    src={maxfinanceLogo}
-                    alt="MaxFinance Best Selection"
-                    className="h-12 md:h-16 w-auto mx-auto"
-                  />
-                </a>
 
                 <a
-                  href="tel:+351969831222"
+                  href="tel:+351924070017"
                   className="flex items-center justify-center gap-2 text-cream/90 hover:text-cream transition-colors text-lg mb-6"
                 >
                   <Phone size={20} />
-                  +351 969 831 222
+                  +351 924 070 017
                 </a>
 
                 <div className="flex items-center justify-center gap-4">
                   <a
-                    href="https://www.instagram.com/maxfinance.bestselection/"
+                    href="https://www.instagram.com/fava.do.lar/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-cream/70 hover:text-cream transition-colors p-2"
-                    aria-label="Instagram MaxFinance"
+                    aria-label="Instagram"
                   >
                     <Instagram size={24} />
                   </a>
                   <a
-                    href="https://www.facebook.com/maxfinancebestselection/"
+                    href="https://www.facebook.com/remax.pfava/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-cream/70 hover:text-cream transition-colors p-2"
-                    aria-label="Facebook MaxFinance"
+                    aria-label="Facebook"
                   >
                     <Facebook size={24} />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/company/85861515"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-cream/70 hover:text-cream transition-colors p-2"
-                    aria-label="LinkedIn MaxFinance"
-                  >
-                    <Linkedin size={24} />
                   </a>
                 </div>
               </motion.div>
