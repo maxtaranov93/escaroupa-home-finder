@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
-const favaDoLarLogo = new URL("../../assets/fava-do-lar-logo.png?w=150&format=webp&quality=80", import.meta.url).href;
+import favaDoLarLogo from "../../assets/fava-do-lar-logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
