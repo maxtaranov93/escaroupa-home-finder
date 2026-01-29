@@ -7,7 +7,6 @@ import PageTransition from "@/components/PageTransition";
 const ContactFormSection = lazy(() => import("@/components/home/ContactFormSection"));
 const AboutPreview = lazy(() => import("@/components/home/AboutPreview"));
 const ServicesSection = lazy(() => import("@/components/home/ServicesSection"));
-const CreditSection = lazy(() => import("@/components/home/CreditSection"));
 const GoogleReviews = lazy(() => import("@/components/home/GoogleReviews"));
 const GoogleMap = lazy(() => import("@/components/home/GoogleMap"));
 
@@ -27,9 +26,6 @@ const Index = () => {
             </div>
             <div className="content-defer">
               <ServicesSection />
-            </div>
-            <div className="content-defer">
-              <CreditSection />
             </div>
             <div className="content-defer">
               <GoogleReviews />

@@ -8,7 +8,6 @@ import PageTransition from "@/components/PageTransition";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Phone, Instagram, Facebook, Linkedin } from "lucide-react";
 
 const propertyTypes = [
   "Apartamento",
@@ -74,7 +73,7 @@ ${formData.additionalInfo || "Nenhuma"}
 
       if (error) throw error;
 
-      toast.success("Pedido enviado com sucesso! Entraremos em contacto brevemente.");
+      toast.success("Pedido enviado com sucesso! Entrarei em contacto brevemente.");
       setFormData({
         name: "",
         email: "",
@@ -115,58 +114,6 @@ ${formData.additionalInfo || "Nenhuma"}
                 <p className="text-navy/70 text-lg max-w-3xl mx-auto mb-4">
                   Preencha o formulário abaixo com os detalhes do seu imóvel e receba uma avaliação gratuita e sem compromisso. Entrarei em contacto consigo com a minha análise.
                 </p>
-                <p className="text-navy/60 text-base max-w-2xl mx-auto mb-4">
-                  Precisa de ajuda com o crédito habitação? Através da parceria com a{" "}
-                  <a
-                    href="https://maxfinance-best-selection.intermediarioscredito.pt/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-navy font-semibold hover:underline"
-                  >
-                    MaxFinance Best Selection
-                  </a>
-                  , posso ajudá-lo(a) a obter as melhores condições — totalmente gratuito.
-                </p>
-                
-                {/* MaxFinance Contact */}
-                <div className="flex flex-col items-center gap-3">
-                  <a
-                    href="tel:+351969831222"
-                    className="flex items-center gap-2 text-navy/80 hover:text-navy transition-colors"
-                  >
-                    <Phone size={18} />
-                    +351 969 831 222
-                  </a>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href="https://www.instagram.com/maxfinance.bestselection/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-navy/60 hover:text-navy transition-colors"
-                      aria-label="Instagram MaxFinance"
-                    >
-                      <Instagram size={20} />
-                    </a>
-                    <a
-                      href="https://www.facebook.com/maxfinancebestselection/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-navy/60 hover:text-navy transition-colors"
-                      aria-label="Facebook MaxFinance"
-                    >
-                      <Facebook size={20} />
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/company/85861515"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-navy/60 hover:text-navy transition-colors"
-                      aria-label="LinkedIn MaxFinance"
-                    >
-                      <Linkedin size={20} />
-                    </a>
-                  </div>
-                </div>
               </motion.div>
 
               <motion.form

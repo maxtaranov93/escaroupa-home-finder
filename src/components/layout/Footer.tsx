@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Linkedin, Phone, Mail, MapPin } from "lucide-react";
+import { Instagram, Facebook, Phone, Mail, MapPin } from "lucide-react";
 
-const logoWhite = new URL("../../assets/de-logo-white.png?w=128&format=webp&quality=72", import.meta.url).href;
-const remaxLogo = new URL("../../assets/remax-logo.png?w=96&format=webp&quality=72", import.meta.url).href;
+const favaDoLarLogo = new URL("../../assets/fava-do-lar-logo.png?w=180&format=webp&quality=80", import.meta.url).href;
+const remaxVanguardLogo = new URL("../../assets/remax-vanguard-logo.png?w=120&format=webp&quality=80", import.meta.url).href;
 
 const Footer = () => {
   return (
@@ -11,8 +11,8 @@ const Footer = () => {
         <div className="rounded-2xl border border-cream/20 p-10">
           {/* Logo and RE/MAX */}
           <div className="flex flex-wrap items-center gap-8 mb-12">
-            <img src={logoWhite} alt="Daniel Escaroupa" className="h-20 w-auto" />
-            <img src={remaxLogo} alt="RE/MAX Best Selection" className="h-12 w-auto" />
+            <img src={favaDoLarLogo} alt="Fava do Lar" className="h-14 w-auto" />
+            <img src={remaxVanguardLogo} alt="RE/MAX Vanguard" className="h-12 w-auto" />
           </div>
 
           {/* Links Grid */}
@@ -27,7 +27,7 @@ const Footer = () => {
                   Sobre mim
                 </Link>
                 <a 
-                  href="https://remax.pt/pt/agente/daniel-escaroupa/124221001"
+                  href="https://remax.pt/pt/agente/patricia-fava/127041002"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-cream/70 hover:text-cream transition-colors"
@@ -51,15 +51,15 @@ const Footer = () => {
               <div className="flex flex-col gap-3 text-cream/70">
                 <div className="flex items-start gap-2">
                   <MapPin size={18} className="mt-0.5 shrink-0" />
-                  <span>Avenida Sá da Bandeira, 43-47<br />3000-351, Coimbra</span>
+                  <span>Av. João Paulo II<br />8500-780, Portimão</span>
                 </div>
-                <a href="mailto:descaroupa@remax.pt" className="flex items-center gap-2 hover:text-cream transition-colors">
+                <a href="mailto:pfava@remax.pt" className="flex items-center gap-2 hover:text-cream transition-colors">
                   <Mail size={18} />
-                  descaroupa@remax.pt
+                  pfava@remax.pt
                 </a>
-                <a href="tel:+351963536042" className="flex items-center gap-2 hover:text-cream transition-colors">
+                <a href="tel:+351924070017" className="flex items-center gap-2 hover:text-cream transition-colors">
                   <Phone size={18} />
-                  +351 963 536 042
+                  +351 924 070 017
                 </a>
               </div>
             </div>
@@ -77,10 +77,10 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className="text-cream font-sans font-bold text-lg mb-4">Socials</h4>
+              <h4 className="text-cream font-sans font-bold text-lg mb-4">Redes Sociais</h4>
               <div className="flex flex-col gap-3">
                 <a 
-                  href="https://www.instagram.com/escaroupa/" 
+                  href="https://www.instagram.com/fava.do.lar/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-cream/70 hover:text-cream transition-colors flex items-center gap-2"
@@ -89,22 +89,13 @@ const Footer = () => {
                   Instagram
                 </a>
                 <a 
-                  href="https://www.facebook.com/danielescarouparemax/?locale=pt_PT" 
+                  href="https://www.facebook.com/remax.pfava/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-cream/70 hover:text-cream transition-colors flex items-center gap-2"
                 >
                   <Facebook size={18} />
                   Facebook
-                </a>
-                <a 
-                  href="https://pt.linkedin.com/in/danielescaroupa" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-cream/70 hover:text-cream transition-colors flex items-center gap-2"
-                >
-                  <Linkedin size={18} />
-                  LinkedIn
                 </a>
               </div>
             </div>

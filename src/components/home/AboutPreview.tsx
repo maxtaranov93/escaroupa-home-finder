@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-const danielNightCityFallback = new URL(
-  "../../assets/daniel-night-city.png?w=1200&format=png&quality=80",
+const patriciaPortraitFallback = new URL(
+  "../../assets/patricia-portrait.png?w=1200&format=png&quality=80",
   import.meta.url
 ).href;
-const danielNightCityWebp = new URL(
-  "../../assets/daniel-night-city.png?w=600;900;1200&format=webp&quality=75&as=srcset",
+const patriciaPortraitWebp = new URL(
+  "../../assets/patricia-portrait.png?w=600;900;1200&format=webp&quality=75&as=srcset",
   import.meta.url
 ).href;
-const danielNightCityPng = new URL(
-  "../../assets/daniel-night-city.png?w=600;900;1200&format=png&quality=80&as=srcset",
+const patriciaPortraitPng = new URL(
+  "../../assets/patricia-portrait.png?w=600;900;1200&format=png&quality=80&as=srcset",
   import.meta.url
 ).href;
 
@@ -29,19 +29,19 @@ const AboutPreview = () => {
           >
             <picture>
               <source
-                srcSet={danielNightCityWebp}
+                srcSet={patriciaPortraitWebp}
                 type="image/webp"
                 sizes="(min-width: 1024px) 512px, 90vw"
               />
               <source
-                srcSet={danielNightCityPng}
+                srcSet={patriciaPortraitPng}
                 type="image/png"
                 sizes="(min-width: 1024px) 512px, 90vw"
               />
               <img
-                src={danielNightCityFallback}
-                alt="Daniel Escaroupa"
-                className="w-full max-w-lg mx-auto lg:mx-0"
+                src={patriciaPortraitFallback}
+                alt="Patrícia Fava"
+                className="w-full max-w-lg mx-auto lg:mx-0 rounded-lg shadow-2xl"
                 loading="lazy"
                 decoding="async"
               />
@@ -61,18 +61,18 @@ const AboutPreview = () => {
             </h2>
             
             <p className="text-cream/80 text-sm uppercase tracking-[0.15em] font-semibold mb-6">
-              Mais de 500 imóveis vendidos. Líder em volume de negócios em Coimbra!
+              Consultora Imobiliária na RE/MAX Vanguard · Equipa Fava do Lar
             </p>
 
             <div className="space-y-5 text-cream/80 leading-relaxed mb-8">
               <p>
-                Com um histórico comprovado de resultados, conquistei o N.º 1 em volume de negócios nos anos 2021, 2022 e 2023 no distrito de Coimbra e 2024 no concelho de Coimbra. Sou também o N.º 1 em vendas de moradias na região de Coimbra.
+                Sou a Patrícia Fava, consultora imobiliária na RE/MAX Vanguard em Portimão. Faço parte da equipa Fava do Lar, onde trabalhamos com dedicação para ajudar os nossos clientes a encontrar a casa dos seus sonhos no Algarve.
               </p>
               <p>
-                Com um percurso marcado por resultados consistentes, destaco-me também com o prémio de carreira Hall of Fame em 2023, que representa mais de um milhão de dólares em volume de vendas.
+                Com experiência no mercado imobiliário algarvio, acompanho cada cliente de forma personalizada, garantindo transparência e profissionalismo em todas as etapas do processo de compra ou venda.
               </p>
               <p>
-                Se é proprietário e procura resultados reais, está no sítio certo. Quer vender o seu imóvel com segurança, transparência e o melhor retorno possível?
+                Se procura comprar, vender ou avaliar um imóvel em Portimão ou no Algarve, estou aqui para ajudar.
               </p>
               <p className="font-medium text-cream">
                 Tem um imóvel para vender? Fale comigo.

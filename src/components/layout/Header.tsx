@@ -2,8 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
-import deIconDark from "../../assets/de-icon-dark.svg";
-const logoWhite = new URL("../../assets/de-logo-white.png?w=128&format=webp&quality=72", import.meta.url).href;
+const favaDoLarLogo = new URL("../../assets/fava-do-lar-logo.png?w=150&format=webp&quality=80", import.meta.url).href;
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -64,7 +63,11 @@ const Header = () => {
         <div className="flex items-center justify-between h-24">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={isLightPage ? deIconDark : logoWhite} alt="Daniel Escaroupa" className="h-20 w-auto" />
+            <img 
+              src={favaDoLarLogo} 
+              alt="Fava do Lar" 
+              className={`h-10 w-auto ${isLightPage ? "" : "brightness-0 invert"}`} 
+            />
           </Link>
 
           {/* Desktop Navigation - Centered */}
@@ -74,7 +77,7 @@ const Header = () => {
                 link.external ? (
                   <a
                     key={link.name}
-                    href="https://remax.pt/pt/agente/daniel-escaroupa/124221001"
+                    href="https://remax.pt/pt/agente/patricia-fava/127041002"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${textColorMuted} hover:${textColor} font-medium tracking-wide transition-colors text-sm uppercase`}
@@ -119,7 +122,7 @@ const Header = () => {
                 link.external ? (
                   <a
                     key={link.name}
-                    href="https://remax.pt/pt/agente/daniel-escaroupa/124221001"
+                    href="https://remax.pt/pt/agente/patricia-fava/127041002"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${textColorMuted} hover:${textColor} font-medium tracking-wide transition-colors text-sm uppercase py-2`}
