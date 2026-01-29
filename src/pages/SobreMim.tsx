@@ -4,6 +4,11 @@ import { Target, Handshake, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
 
+import premioGold from "@/assets/premio-gold-2025.png";
+import premio100 from "@/assets/premio-100-2025.png";
+import premioPresidente from "@/assets/premio-presidente-2025.png";
+import premioExecutive from "@/assets/premio-executive-2025.png";
+
 const patriciaPortrait = new URL("../assets/patricia-portrait.png?w=600&format=webp&quality=80", import.meta.url).href;
 
 const SobreMim = () => {
@@ -69,16 +74,25 @@ const SobreMim = () => {
             </div>
           </section>
 
-          {/* Stats Section */}
+          {/* Awards Section */}
           <section className="bg-cream py-20">
             <div className="container mx-auto px-6">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+              <motion.h2 
+                className="font-sans text-3xl md:text-4xl text-navy font-bold text-center mb-12"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                Prémios & Reconhecimentos
+              </motion.h2>
+              <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
                 {[
-                  { value: "Algarve", label: "Região de Atuação" },
-                  { value: "Portimão", label: "Base de Operações" },
-                  { value: "5★", label: "Avaliação Google" },
-                  { value: "Vanguard", label: "RE/MAX" },
-                ].map((stat, index) => (
+                  { src: premioGold, alt: "Prémio Gold 2025" },
+                  { src: premio100, alt: "Prémio 100% 2025" },
+                  { src: premioPresidente, alt: "Prémio Presidente 2025" },
+                  { src: premioExecutive, alt: "Prémio Executive 2025" },
+                ].map((award, index) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 30 }}
@@ -86,8 +100,11 @@ const SobreMim = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
-                    <p className="text-4xl lg:text-5xl font-sans font-bold text-navy mb-2">{stat.value}</p>
-                    <p className="text-navy/70">{stat.label}</p>
+                    <img 
+                      src={award.src} 
+                      alt={award.alt} 
+                      className="h-24 md:h-28 w-auto"
+                    />
                   </motion.div>
                 ))}
               </div>
