@@ -1,0 +1,139 @@
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import danielNightCity from "@/assets/daniel-night-city.png";
+import { Target, Handshake, Star } from "lucide-react";
+import { motion } from "framer-motion";
+import PageTransition from "@/components/PageTransition";
+
+const SobreMim = () => {
+  return (
+    <PageTransition>
+      <div className="min-h-screen">
+        <Header />
+        <main>
+          {/* Hero Section */}
+          <section className="bg-navy pt-32 pb-20 lg:py-32 lg:pt-40">
+            <div className="container mx-auto px-6">
+              <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                {/* Image */}
+                <motion.div 
+                  className="order-2 lg:order-1"
+                  initial={{ opacity: 0, x: -40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                >
+                  <div className="relative">
+                    <img
+                      src={danielNightCity}
+                      alt="Daniel Escaroupa"
+                      className="w-full max-w-lg mx-auto lg:mx-0 rounded-lg shadow-2xl"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* Content */}
+                <motion.div 
+                  className="order-1 lg:order-2"
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.3 }}
+                >
+                  <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-10">
+                    Sobre Mim
+                  </h1>
+
+                  <div className="space-y-6 text-cream/85 leading-relaxed text-lg">
+                    <p>
+                      Chamo-me Daniel Escaroupa, sou um consultor imobiliário focado em ajudar pessoas a comprar e vender imóveis com segurança, transparência e tranquilidade.
+                    </p>
+                    
+                    <p>
+                      Acredito que cada cliente merece um acompanhamento dedicado, por isso trabalho de forma próxima, clara e sempre orientada aos teus objetivos.
+                    </p>
+
+                    <p>
+                      Ao longo do meu percurso desenvolvi uma abordagem assente na análise, na comunicação e na negociação estratégica, para que cada decisão seja tomada com confiança.
+                    </p>
+
+                    <p>
+                      O meu compromisso é simplificar o processo, reduzir a burocracia e garantir que tenhas sempre a melhor experiência possível, seja qual for a fase em que te encontras.
+                    </p>
+
+                    <p className="font-medium text-cream">
+                      Se procuras alguém que realmente te acompanhe, esclareça e defenda os teus interesses, estou aqui para te ajudar a alcançar o resultado que desejas.
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Stats Section */}
+          <section className="bg-cream py-20">
+            <div className="container mx-auto px-6">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                {[
+                  { value: "500+", label: "Imóveis Vendidos" },
+                  { value: "Nº1", label: "em Coimbra" },
+                  { value: "5x", label: "Club Platinum" },
+                  { value: "+1.5M", label: "em Comissões" },
+                ].map((stat, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                  >
+                    <p className="text-5xl lg:text-6xl font-sans font-bold text-navy mb-2">{stat.value}</p>
+                    <p className="text-navy/70">{stat.label}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Values Section */}
+          <section className="bg-navy py-20">
+            <div className="container mx-auto px-6">
+              <motion.h2 
+                className="font-sans text-4xl md:text-5xl text-cream font-bold text-center mb-16"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                Os Meus Valores
+              </motion.h2>
+              <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                {[
+                  { icon: Target, title: "Transparência", desc: "Comunicação clara e honesta em todas as etapas do processo." },
+                  { icon: Handshake, title: "Compromisso", desc: "Dedicação total aos objetivos e interesses de cada cliente." },
+                  { icon: Star, title: "Excelência", desc: "Procuro sempre os melhores resultados com máxima eficiência." },
+                ].map((value, index) => (
+                  <motion.div 
+                    key={index}
+                    className="text-center p-8"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.15 }}
+                  >
+                    <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center mx-auto mb-6">
+                      <value.icon className="text-gold" size={32} />
+                    </div>
+                    <h3 className="text-xl font-sans font-bold text-cream mb-4">{value.title}</h3>
+                    <p className="text-cream/70">{value.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    </PageTransition>
+  );
+};
+
+export default SobreMim;

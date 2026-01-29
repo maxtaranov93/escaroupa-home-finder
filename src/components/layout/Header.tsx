@@ -1,0 +1,151 @@
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+
+import deIconDark from "../../assets/de-icon-dark.svg";
+const logoWhite = new URL("../../assets/de-logo-white.png?w=128&format=webp&quality=72", import.meta.url).href;
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const location = useLocation();
+  
+  // Check if on a page with light background
+  const isLightPage = ["/contacto", "/privacidade", "/termos", "/avaliar-imovel", "/trabalha-comigo"].includes(location.pathname);
+
+  const navLinks = [
+    { name: "Início", path: "/" },
+    { name: "Sobre Mim", path: "/sobre" },
+    { name: "Imóveis", path: "/imoveis", external: true },
+    { name: "Avaliar Imóvel", path: "/avaliar-imovel" },
+    { name: "Trabalha Comigo", path: "/trabalha-comigo" },
+    { name: "Contacto", path: "/contacto" },
+  ];
+
+  const isActive = (path: string) => location.pathname === path;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      setHasScrolled(currentScrollY > 50);
+      
+      if (currentScrollY < 100) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY) {
+        // Scrolling down
+        setIsVisible(false);
+      } else {
+        // Scrolling up
+        setIsVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
+  // Determine text color based on page and scroll state
+  const textColor = isLightPage ? "text-navy" : "text-cream";
+  const textColorMuted = isLightPage ? "text-navy/80" : "text-cream/90";
+  const bgColor = isLightPage ? "bg-cream/95 backdrop-blur-sm shadow-sm" : hasScrolled ? "bg-navy/95 backdrop-blur-sm shadow-sm" : "bg-transparent";
+
+  return (
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${bgColor} ${
+        isVisible ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
+      <div className="container mx-auto px-6">
+        <div className="flex items-center justify-between h-24">
+          {/* Logo */}
+          <Link to="/" className="flex items-center">
+            <img src={isLightPage ? deIconDark : logoWhite} alt="Daniel Escaroupa" className="h-20 w-auto" />
+          </Link>
+
+          {/* Desktop Navigation - Centered */}
+          <nav className="hidden md:flex items-center justify-center flex-1">
+            <div className="flex items-center gap-10">
+              {navLinks.map((link) =>
+                link.external ? (
+                  <a
+                    key={link.name}
+                    href="https://remax.pt/pt/agente/daniel-escaroupa/124221001"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${textColorMuted} hover:${textColor} font-medium tracking-wide transition-colors text-sm uppercase`}
+                  >
+                    {link.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`font-medium tracking-wide transition-colors text-sm uppercase ${
+                      isActive(link.path)
+                        ? `${textColor} border-b-2 ${isLightPage ? "border-navy" : "border-cream"} pb-1`
+                        : `${textColorMuted} hover:${textColor}`
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                )
+              )}
+            </div>
+          </nav>
+
+          {/* Spacer for balance */}
+          <div className="hidden md:block w-20" />
+
+          {/* Mobile Menu Button */}
+          <button
+            className={`md:hidden ${textColor} p-2`}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <nav className={`md:hidden py-6 border-t ${isLightPage ? "border-navy/20" : "border-cream/20"}`}>
+            <div className="flex flex-col gap-4">
+              {navLinks.map((link) =>
+                link.external ? (
+                  <a
+                    key={link.name}
+                    href="https://remax.pt/pt/agente/daniel-escaroupa/124221001"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${textColorMuted} hover:${textColor} font-medium tracking-wide transition-colors text-sm uppercase py-2`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`font-medium tracking-wide transition-colors text-sm uppercase py-2 ${
+                      isActive(link.path) ? textColor : `${textColorMuted} hover:${textColor}`
+                    }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                )
+              )}
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+};
+
+export default Header;
