@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-const remaxVanguardLogo = new URL("../../assets/remax-vanguard-logo.png?w=200&format=webp&quality=80", import.meta.url).href;
+import remaxVanguardLogo from "../../assets/remax-vanguard-logo.png";
 
 const heroBg = new URL(
   "../../assets/patricia-hero-bg.svg",

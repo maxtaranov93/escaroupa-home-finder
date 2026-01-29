@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Phone, Mail, MapPin } from "lucide-react";
 
-const favaDoLarLogo = new URL("../../assets/fava-do-lar-logo.png?w=180&format=webp&quality=80", import.meta.url).href;
-const remaxVanguardLogo = new URL("../../assets/remax-vanguard-logo.png?w=120&format=webp&quality=80", import.meta.url).href;
+import favaDoLarLogo from "../../assets/fava-do-lar-logo.png";
+import remaxVanguardLogo from "../../assets/remax-vanguard-logo.png";
 
 const Footer = () => {
   return (
