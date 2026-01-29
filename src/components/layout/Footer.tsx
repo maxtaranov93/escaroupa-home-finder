@@ -11,8 +11,8 @@ const Footer = () => {
         <div className="rounded-2xl border border-cream/20 p-10">
           {/* Logo and RE/MAX */}
           <div className="flex flex-wrap items-center gap-8 mb-12">
-            <img src={favaDoLarLogo} alt="Fava do Lar" className="h-14 w-auto" />
-            <img src={remaxVanguardLogo} alt="RE/MAX Vanguard" className="h-12 w-auto" />
+            <img src={favaDoLarLogo} alt="Fava do Lar" className="h-10 w-auto" />
+            <img src={remaxVanguardLogo} alt="RE/MAX Vanguard" className="h-14 w-auto" />
           </div>
 
           {/* Links Grid */}
