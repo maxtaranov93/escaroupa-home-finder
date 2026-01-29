@@ -47,9 +47,9 @@ const HeroSection = () => {
             Fava do Lar
           </motion.p>
 
-          {/* RE/MAX Vanguard Logo */}
+          {/* RE/MAX Vanguard Logo + Button centered together */}
           <motion.div 
-            className="flex items-center justify-center mb-8 md:mb-12"
+            className="flex flex-col items-center gap-6 md:gap-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.3 }}
@@ -60,13 +60,6 @@ const HeroSection = () => {
               className="h-14 sm:h-16 md:h-20 w-auto"
               loading="eager"
             />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-          >
             <Button variant="hero" size="lg" asChild>
               <Link to="/contacto">Contacta-me</Link>
             </Button>
