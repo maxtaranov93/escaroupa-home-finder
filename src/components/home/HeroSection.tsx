@@ -2,11 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import remaxVanguardLogo from "../../assets/remax-vanguard-logo.png";
-
-const heroBg = new URL(
-  "../../assets/patricia-hero-bg.svg",
-  import.meta.url
-).href;
+import heroBg from "../../assets/hero-bg-novo.svg";
 
 const HeroSection = () => {
   return (
@@ -16,7 +12,7 @@ const HeroSection = () => {
         <img
           src={heroBg}
           alt=""
-          className="w-full h-full object-cover object-[25%_20%] sm:object-[30%_15%] lg:object-[35%_10%] xl:object-[center_10%]"
+          className="w-full h-full object-cover object-[25%_85%] sm:object-[30%_90%] lg:object-[35%_100%] xl:object-[center_100%]"
           loading="eager"
           fetchPriority="high"
           decoding="async"
