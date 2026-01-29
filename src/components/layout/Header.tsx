@@ -62,7 +62,7 @@ const Header = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-24">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center mr-8 md:mr-12">
             <img 
               src={favaDoLarLogo} 
               alt="Fava do Lar" 
