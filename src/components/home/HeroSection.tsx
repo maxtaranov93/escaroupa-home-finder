@@ -12,7 +12,7 @@ const HeroSection = () => {
         <img
           src={heroBg}
           alt=""
-          className="w-full h-full object-cover object-[25%_85%] sm:object-[30%_90%] lg:object-[35%_100%] xl:object-[center_100%]"
+          className="w-full h-full object-cover object-[50%_100%] sm:object-[45%_100%] md:object-[40%_100%] lg:object-[35%_100%] xl:object-[center_100%]"
           loading="eager"
           fetchPriority="high"
           decoding="async"
