@@ -4,10 +4,10 @@ import { Target, Handshake, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
 
-import premioGold from "@/assets/premio-gold-2025.png";
-import premio100 from "@/assets/premio-100-2025.png";
-import premioPresidente from "@/assets/premio-presidente-2025.png";
-import premioExecutive from "@/assets/premio-executive-2025.png";
+import premioGold from "@/assets/premio-gold-2025.svg";
+import premio100 from "@/assets/premio-100-2025.svg";
+import premioPresidente from "@/assets/premio-presidente-2025.svg";
+import premioExecutive from "@/assets/premio-executive-2025.svg";
 
 const patriciaPortrait = new URL("../assets/patricia-portrait.png?w=600&format=webp&quality=80", import.meta.url).href;
 
@@ -86,7 +86,7 @@ const SobreMim = () => {
               >
                 Prémios & Reconhecimentos
               </motion.h2>
-              <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+              <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 lg:gap-24">
                 {[
                   { src: premioGold, alt: "Prémio Gold 2025" },
                   { src: premio100, alt: "Prémio 100% 2025" },
@@ -103,7 +103,7 @@ const SobreMim = () => {
                     <img 
                       src={award.src} 
                       alt={award.alt} 
-                      className="h-24 md:h-28 w-auto"
+                      className="h-32 md:h-40 lg:h-44 w-auto"
                     />
                   </motion.div>
                 ))}
