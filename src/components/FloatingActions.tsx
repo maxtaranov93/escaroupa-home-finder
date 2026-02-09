@@ -14,7 +14,7 @@ const WhatsAppIcon = ({ size = 18 }: { size?: number }) => (
 );
 
 const FloatingActions = () => {
-  const phoneNumber = "351963536042";
+  const phoneNumber = "351924070017";
   const whatsappMessage = "Olá! Gostaria de saber mais informações.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
   const callUrl = `tel:+${phoneNumber}`;
