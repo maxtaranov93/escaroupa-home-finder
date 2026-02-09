@@ -52,8 +52,11 @@ const Header = () => {
   const textColor = isLightPage ? "text-navy" : "text-cream";
   const textColorMuted = isLightPage ? "text-navy/80" : "text-cream/90";
   const bgColor = isMenuOpen 
-    ? (isLightPage ? "bg-cream shadow-sm" : "bg-navy shadow-sm") 
+    ? "bg-white shadow-lg" 
     : isLightPage ? "bg-cream/95 backdrop-blur-sm shadow-sm" : hasScrolled ? "bg-navy/95 backdrop-blur-sm shadow-sm" : "bg-transparent";
+  
+  const mobileMenuTextColor = "text-navy";
+  const mobileMenuTextMuted = "text-navy/80";
 
   return (
     <header 
@@ -68,7 +71,7 @@ const Header = () => {
             <img 
               src={favaDoLarLogo} 
               alt="Fava do Lar" 
-              className={`h-12 sm:h-14 w-auto ${isLightPage ? "" : "brightness-0 invert"}`} 
+              className={`h-12 sm:h-14 w-auto ${isMenuOpen ? "" : isLightPage ? "" : "brightness-0 invert"}`} 
             />
           </Link>
 
@@ -108,7 +111,7 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className={`md:hidden ${textColor} p-2`}
+            className={`md:hidden ${isMenuOpen ? "text-navy" : textColor} p-2`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -118,7 +121,7 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className={`md:hidden py-6 border-t ${isLightPage ? "border-navy/20" : "border-cream/20"}`}>
+          <nav className="md:hidden py-6 border-t border-navy/10">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) =>
                 link.external ? (
@@ -127,7 +130,7 @@ const Header = () => {
                     href="https://remax.pt/pt/agente/patricia-fava/127041002"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${textColorMuted} hover:${textColor} font-medium tracking-wide transition-colors text-sm uppercase py-2`}
+                    className={`${mobileMenuTextMuted} hover:${mobileMenuTextColor} font-medium tracking-wide transition-colors text-sm uppercase py-2`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
@@ -137,7 +140,7 @@ const Header = () => {
                     key={link.name}
                     to={link.path}
                     className={`font-medium tracking-wide transition-colors text-sm uppercase py-2 ${
-                      isActive(link.path) ? textColor : `${textColorMuted} hover:${textColor}`
+                      isActive(link.path) ? mobileMenuTextColor : `${mobileMenuTextMuted} hover:${mobileMenuTextColor}`
                     }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
