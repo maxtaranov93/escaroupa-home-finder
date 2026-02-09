@@ -2,15 +2,15 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 const patriciaPortraitFallback = new URL(
-  "../../assets/patricia-portrait.png?w=1200&format=png&quality=80",
+  "../../assets/patricia-portrait-2.png?w=1200&format=png&quality=80",
   import.meta.url
 ).href;
 const patriciaPortraitWebp = new URL(
-  "../../assets/patricia-portrait.png?w=600;900;1200&format=webp&quality=75&as=srcset",
+  "../../assets/patricia-portrait-2.png?w=600;900;1200&format=webp&quality=75&as=srcset",
   import.meta.url
 ).href;
 const patriciaPortraitPng = new URL(
-  "../../assets/patricia-portrait.png?w=600;900;1200&format=png&quality=80&as=srcset",
+  "../../assets/patricia-portrait-2.png?w=600;900;1200&format=png&quality=80&as=srcset",
   import.meta.url
 ).href;
 
