@@ -51,7 +51,9 @@ const Header = () => {
   // Determine text color based on page and scroll state
   const textColor = isLightPage ? "text-navy" : "text-cream";
   const textColorMuted = isLightPage ? "text-navy/80" : "text-cream/90";
-  const bgColor = isLightPage ? "bg-cream/95 backdrop-blur-sm shadow-sm" : hasScrolled ? "bg-navy/95 backdrop-blur-sm shadow-sm" : "bg-transparent";
+  const bgColor = isMenuOpen 
+    ? (isLightPage ? "bg-cream shadow-sm" : "bg-navy shadow-sm") 
+    : isLightPage ? "bg-cream/95 backdrop-blur-sm shadow-sm" : hasScrolled ? "bg-navy/95 backdrop-blur-sm shadow-sm" : "bg-transparent";
 
   return (
     <header 
