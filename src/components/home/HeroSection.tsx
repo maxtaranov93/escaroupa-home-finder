@@ -3,16 +3,27 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import remaxVanguardLogo from "../../assets/remax-vanguard-logo.png";
 import heroBg from "../../assets/hero-bg-novo.svg";
+import heroBgMobile from "../../assets/hero-bg-mobile.png";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-end justify-center overflow-hidden pb-20 sm:pb-28 md:pb-32">
       {/* Background Image - SVG hero */}
       <div className="absolute inset-0">
+        {/* Mobile/Tablet background */}
+        <img
+          src={heroBgMobile}
+          alt=""
+          className="w-full h-full object-cover object-[50%_20%] lg:hidden"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+        {/* Desktop background */}
         <img
           src={heroBg}
           alt=""
-          className="w-full h-full object-cover object-[55%_100%] sm:object-[55%_100%] md:object-[62%_100%] lg:object-[45%_100%] xl:object-[40%_100%]"
+          className="w-full h-full object-cover object-[45%_100%] xl:object-[40%_100%] hidden lg:block"
           loading="eager"
           fetchPriority="high"
           decoding="async"
