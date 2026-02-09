@@ -9,7 +9,7 @@ import premio100 from "@/assets/premio-100-2025.svg";
 import premioPresidente from "@/assets/premio-presidente-2025.svg";
 import premioExecutive from "@/assets/premio-executive-2025.svg";
 
-const patriciaPortrait = new URL("../assets/patricia-portrait-3.png?w=600&format=webp&quality=80", import.meta.url).href;
+const patriciaPortrait = new URL("../assets/patricia-sobre.jpeg?w=600&format=webp&quality=80", import.meta.url).href;
 
 const SobreMim = () => {
   return (
