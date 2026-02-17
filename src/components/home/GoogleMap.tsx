@@ -27,7 +27,7 @@ const GoogleMap = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <iframe
-            src="https://www.google.com/maps?q=FAVA+DO+LAR+REMAX+Vanguard,Av.+João+Paulo+II,Portimão,Portugal&output=embed"
+            src="https://www.google.com/maps?q=FAVA+DO+LAR,Portimão&output=embed"
             width="100%"
             height="450"
             style={{ border: 0 }}
