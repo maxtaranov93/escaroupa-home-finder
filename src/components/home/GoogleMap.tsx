@@ -27,7 +27,7 @@ const GoogleMap = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1592.2!2d-8.5335!3d37.1375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1b29e3c1f3a9a3%3A0x0!2zMzfCsDA4JzE1LjAiTiA4wrAzMicwMC42Ilc!5e0!3m2!1spt-PT!2spt!4v1700000000000!5m2!1spt-PT!2spt"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1600!2d-8.53674!3d37.13658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1b29db8ef42cf5%3A0x400ebbde490a4d0!2sFAVA%20DO%20LAR%20-%20REMAX%20Vanguard!5e0!3m2!1spt-PT!2spt!4v1700000000000!5m2!1spt-PT!2spt"
             width="100%"
             height="450"
             style={{ border: 0 }}
