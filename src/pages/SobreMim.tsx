@@ -6,7 +6,7 @@ import PageTransition from "@/components/PageTransition";
 
 import premioGold from "@/assets/premio-gold-2025.svg";
 import premio100 from "@/assets/premio-100-2025.svg";
-import premioPresidente from "@/assets/premio-presidente-2025.svg";
+import premioPresidente from "@/assets/premio-presidente-2026.png";
 import premioExecutive from "@/assets/premio-executive-2025.svg";
 
 const patriciaPortrait = new URL("../assets/patricia-sobre.jpeg?w=600&format=webp&quality=80", import.meta.url).href;
@@ -90,7 +90,7 @@ const SobreMim = () => {
                 {[
                   { src: premioGold, alt: "Prémio Gold 2025" },
                   { src: premio100, alt: "Prémio 100% 2025" },
-                  { src: premioPresidente, alt: "Prémio Presidente 2025" },
+                  { src: premioPresidente, alt: "Prémio Presidente 2026" },
                   { src: premioExecutive, alt: "Prémio Executive 2025" },
                 ].map((award, index) => (
                   <motion.div
