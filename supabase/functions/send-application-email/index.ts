@@ -210,7 +210,7 @@ const handler = async (req: Request): Promise<Response> => {
       },
       body: JSON.stringify({
         from: "Website Daniel Escaroupa <onboarding@resend.dev>",
-        to: ["descaroupa@remax.pt"],
+        to: ["ptfava@gmail.com"],
         reply_to: data.email,
         subject: `Nova Candidatura - ${safeFirstName} ${safeLastName}`,
         html: emailHtml,
