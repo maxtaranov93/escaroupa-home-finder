@@ -31,8 +31,11 @@ const AnimatedRoutes = () => {
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/avaliar-imovel" element={<AvaliarImovel />} />
         <Route path="/trabalha-comigo" element={<TrabalhaComigo />} />
+        <Route path="/noticiario" element={<Noticiario />} />
         <Route path="/privacidade" element={<PoliticaPrivacidade />} />
         <Route path="/termos" element={<TermosUtilizacao />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/admin/noticiario" element={<AdminNoticiario />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
