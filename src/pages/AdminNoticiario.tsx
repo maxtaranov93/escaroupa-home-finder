@@ -1,0 +1,233 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
+import { Plus, Trash2, LogOut, Newspaper, ExternalLink } from "lucide-react";
+import favaDoLarLogo from "@/assets/fava-do-lar-logo.svg";
+
+interface Video {
+  id: string;
+  youtube_url: string;
+  title: string | null;
+  description: string | null;
+  created_at: string;
+}
+
+function extractVideoId(url: string): string | null {
+  const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/);
+  if (shortsMatch) return shortsMatch[1];
+  const regularMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]+)/);
+  if (regularMatch) return regularMatch[1];
+  if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+  return null;
+}
+
+const AdminNoticiario = () => {
+  const [videos, setVideos] = useState<Video[]>([]);
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [description, setDescription] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        navigate("/login");
+        return;
+      }
+    };
+    checkAuth();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!session) navigate("/login");
+    });
+
+    fetchVideos();
+    return () => subscription.unsubscribe();
+  }, [navigate]);
+
+  const fetchVideos = async () => {
+    const { data } = await supabase
+      .from("videos")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (data) setVideos(data);
+  };
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedUrl = youtubeUrl.trim();
+    if (!trimmedUrl) return;
+
+    const videoId = extractVideoId(trimmedUrl);
+    if (!videoId) {
+      toast({ title: "Link inválido", description: "Insira um link válido do YouTube.", variant: "destructive" });
+      return;
+    }
+
+    setLoading(true);
+    const { error } = await supabase.from("videos").insert({
+      youtube_url: trimmedUrl,
+      description: description.trim() || null,
+    });
+
+    if (error) {
+      toast({ title: "Erro", description: "Não foi possível adicionar o vídeo.", variant: "destructive" });
+    } else {
+      toast({ title: "Vídeo adicionado!", description: "O vídeo já está visível no Noticiário." });
+      setYoutubeUrl("");
+      setDescription("");
+      fetchVideos();
+    }
+    setLoading(false);
+  };
+
+  const handleDelete = async (id: string) => {
+    setDeleting(id);
+    const { error } = await supabase.from("videos").delete().eq("id", id);
+    if (error) {
+      toast({ title: "Erro", description: "Não foi possível apagar o vídeo.", variant: "destructive" });
+    } else {
+      toast({ title: "Vídeo apagado" });
+      setVideos((prev) => prev.filter((v) => v.id !== id));
+    }
+    setDeleting(null);
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate("/login");
+  };
+
+  return (
+    <div className="min-h-screen bg-cream">
+      {/* Header */}
+      <header className="bg-navy">
+        <div className="container mx-auto px-6 flex items-center justify-between h-20">
+          <div className="flex items-center gap-4">
+            <img src={favaDoLarLogo} alt="Fava do Lar" className="h-10 brightness-0 invert" />
+            <span className="text-cream/60 text-sm hidden sm:block">Gestão de Noticiário</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="sm" className="text-cream/70 hover:text-cream" onClick={() => window.open("/noticiario", "_blank")}>
+              <ExternalLink size={16} className="mr-1" />
+              Ver Página
+            </Button>
+            <Button variant="ghost" size="sm" className="text-cream/70 hover:text-cream" onClick={handleLogout}>
+              <LogOut size={16} className="mr-1" />
+              Sair
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-6 py-10">
+        {/* Add Form */}
+        <div className="max-w-2xl mx-auto mb-16">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+              <Plus className="text-gold" size={20} />
+            </div>
+            <h2 className="font-sans text-2xl text-navy font-bold">Adicionar Vídeo</h2>
+          </div>
+
+          <form onSubmit={handleAdd} className="bg-background rounded-xl border border-border/20 p-6 shadow-sm space-y-4">
+            <div>
+              <Label htmlFor="url" className="text-foreground">Link do YouTube</Label>
+              <Input
+                id="url"
+                type="url"
+                value={youtubeUrl}
+                onChange={(e) => setYoutubeUrl(e.target.value)}
+                placeholder="https://youtube.com/shorts/..."
+                required
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="desc" className="text-foreground">Descrição (opcional)</Label>
+              <Textarea
+                id="desc"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Breve descrição do vídeo..."
+                rows={3}
+                className="mt-1 resize-none"
+              />
+            </div>
+            <Button type="submit" variant="navy" size="lg" disabled={loading}>
+              {loading ? "A adicionar..." : "Adicionar Vídeo"}
+            </Button>
+          </form>
+        </div>
+
+        {/* Videos List */}
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+              <Newspaper className="text-gold" size={20} />
+            </div>
+            <h2 className="font-sans text-2xl text-navy font-bold">Vídeos Publicados ({videos.length})</h2>
+          </div>
+
+          {videos.length === 0 ? (
+            <div className="text-center py-16 text-muted-foreground">
+              <Newspaper size={48} className="mx-auto mb-4 opacity-50" />
+              <p>Ainda não há vídeos publicados.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {videos.map((video) => {
+                const videoId = extractVideoId(video.youtube_url);
+                return (
+                  <div
+                    key={video.id}
+                    className="bg-background rounded-xl border border-border/20 p-4 shadow-sm flex items-center gap-4"
+                  >
+                    {/* Thumbnail */}
+                    {videoId && (
+                      <img
+                        src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
+                        alt={video.description || "Vídeo"}
+                        className="w-24 h-16 object-cover rounded-lg shrink-0"
+                      />
+                    )}
+                    {/* Info */}
+                    <div className="flex-1 min-w-0">
+                      {video.description && (
+                        <p className="text-foreground font-medium truncate">{video.description}</p>
+                      )}
+                      <p className="text-muted-foreground text-xs mt-1 truncate">{video.youtube_url}</p>
+                      <p className="text-muted-foreground text-xs mt-0.5">
+                        {new Date(video.created_at).toLocaleDateString("pt-PT")}
+                      </p>
+                    </div>
+                    {/* Delete */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="text-destructive hover:bg-destructive/10 shrink-0"
+                      onClick={() => handleDelete(video.id)}
+                      disabled={deleting === video.id}
+                    >
+                      <Trash2 size={18} />
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdminNoticiario;

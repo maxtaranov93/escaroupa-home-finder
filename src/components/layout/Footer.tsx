@@ -34,6 +34,9 @@ const Footer = () => {
                 >
                   Imóveis
                 </a>
+                <Link to="/noticiario" className="text-cream/70 hover:text-cream transition-colors">
+                  Noticiário
+                </Link>
                 <Link to="/avaliar-imovel" className="text-cream/70 hover:text-cream transition-colors">
                   Avaliar Imóvel
                 </Link>

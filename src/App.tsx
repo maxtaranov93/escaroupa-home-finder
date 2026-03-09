@@ -11,6 +11,9 @@ import AvaliarImovel from "./pages/AvaliarImovel";
 import TrabalhaComigo from "./pages/TrabalhaComigo";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
 import TermosUtilizacao from "./pages/TermosUtilizacao";
+import Noticiario from "./pages/Noticiario";
+import Login from "./pages/Login";
+import AdminNoticiario from "./pages/AdminNoticiario";
 import NotFound from "./pages/NotFound";
 import FloatingActions from "./components/FloatingActions";
 import ScrollToTop from "./components/ScrollToTop";
@@ -28,8 +31,11 @@ const AnimatedRoutes = () => {
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/avaliar-imovel" element={<AvaliarImovel />} />
         <Route path="/trabalha-comigo" element={<TrabalhaComigo />} />
+        <Route path="/noticiario" element={<Noticiario />} />
         <Route path="/privacidade" element={<PoliticaPrivacidade />} />
         <Route path="/termos" element={<TermosUtilizacao />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/admin/noticiario" element={<AdminNoticiario />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>

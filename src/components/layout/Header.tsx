@@ -18,6 +18,7 @@ const Header = () => {
     { name: "Início", path: "/" },
     { name: "Sobre Mim", path: "/sobre" },
     { name: "Imóveis", path: "/imoveis", external: true },
+    { name: "Noticiário", path: "/noticiario" },
     { name: "Avaliar Imóvel", path: "/avaliar-imovel" },
     { name: "Trabalha Comigo", path: "/trabalha-comigo" },
     { name: "Contacto", path: "/contacto" },
