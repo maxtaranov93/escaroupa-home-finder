@@ -44,8 +44,12 @@ const Noticiario = () => {
   }, []);
 
   const tickerTitles = videos
-    .map((v) => v.title || v.description || "")
-    .filter(Boolean);
+    .map((v, i) => ({
+      title: v.title || v.description || "",
+      index: videos.length - i,
+      createdAt: v.created_at,
+    }))
+    .filter((t) => t.title);
 
   return (
     <PageTransition>
