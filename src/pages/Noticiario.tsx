@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { Newspaper } from "lucide-react";
 
-import patriciaPortrait from "@/assets/patricia-portrait-3.png";
+import patriciaHero from "@/assets/patricia-noticiario-hero.png";
 
 interface Video {
   id: string;
@@ -57,17 +57,27 @@ const Noticiario = () => {
         <Header />
         <main>
           {/* Hero */}
-          <section className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20 relative overflow-hidden">
-            {/* Subtle background pattern */}
-            <div className="absolute inset-0 opacity-5">
-              <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-gold blur-3xl" />
-              <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-gold blur-3xl" />
+          <section className="relative overflow-hidden pt-24 lg:pt-0">
+            {/* Full-width hero image */}
+            <div className="absolute inset-0">
+              <img
+                src={patriciaHero}
+                alt="Patrícia Fava - Algarve"
+                className="w-full h-full object-cover"
+                loading="eager"
+              />
+              {/* Dark overlay for readability */}
+              <div className="absolute inset-0 bg-gradient-to-l from-navy/90 via-navy/70 to-navy/30" />
             </div>
 
-            <div className="container mx-auto px-6 relative z-10">
+            <div className="container mx-auto px-6 relative z-10 py-20 lg:py-32">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
+                {/* Empty left side — person is on the left of the photo */}
+                <div className="hidden lg:block" />
+
+                {/* Text on the right */}
                 <motion.div
-                  initial={{ opacity: 0, x: -40 }}
+                  initial={{ opacity: 0, x: 40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.7 }}
                 >
@@ -77,23 +87,22 @@ const Noticiario = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
                   >
-                    <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-gold/20 backdrop-blur-sm flex items-center justify-center">
                       <Newspaper className="text-gold" size={24} />
                     </div>
                     <span className="text-gold font-sans font-semibold uppercase tracking-wider text-sm">
                       Noticiário
                     </span>
                   </motion.div>
-                  <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-6">
+                  <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-6 drop-shadow-lg">
                     Noticiário
                     <br />
                     <span className="text-gold">Fava do Lar</span>
                   </h1>
-                  <p className="text-cream/80 text-lg leading-relaxed max-w-lg">
+                  <p className="text-cream/90 text-lg leading-relaxed max-w-lg drop-shadow-md">
                     Acompanhe as últimas novidades, dicas e notícias do mercado
                     imobiliário com a Patrícia Fava.
                   </p>
-                  {/* Stats */}
                   {videos.length > 0 && (
                     <motion.div
                       className="flex items-center gap-6 mt-8"
@@ -102,30 +111,16 @@ const Noticiario = () => {
                       transition={{ delay: 0.6 }}
                     >
                       <div className="text-center">
-                        <p className="text-gold font-sans font-bold text-3xl">{videos.length}</p>
-                        <p className="text-cream/50 text-xs font-sans uppercase tracking-wider mt-1">Episódios</p>
+                        <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">{videos.length}</p>
+                        <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Episódios</p>
                       </div>
-                      <div className="w-px h-10 bg-cream/20" />
+                      <div className="w-px h-10 bg-cream/30" />
                       <div className="text-center">
-                        <p className="text-gold font-sans font-bold text-3xl">100%</p>
-                        <p className="text-cream/50 text-xs font-sans uppercase tracking-wider mt-1">Gratuito</p>
+                        <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">100%</p>
+                        <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Gratuito</p>
                       </div>
                     </motion.div>
                   )}
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
-                  className="hidden lg:block"
-                >
-                  <img
-                    src={patriciaPortrait}
-                    alt="Patrícia Fava"
-                    className="w-full max-w-sm mx-auto"
-                    loading="eager"
-                  />
                 </motion.div>
               </div>
             </div>
