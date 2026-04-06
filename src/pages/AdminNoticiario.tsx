@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Trash2, LogOut, Newspaper, ExternalLink } from "lucide-react";
 import favaDoLarLogo from "@/assets/fava-do-lar-logo.svg";
@@ -153,14 +153,13 @@ const AdminNoticiario = () => {
             </div>
             <div>
               <Label htmlFor="desc" className="text-foreground">Descrição (opcional)</Label>
-              <Textarea
-                id="desc"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Breve descrição do vídeo..."
-                rows={3}
-                className="mt-1 resize-none"
-              />
+              <div className="mt-1">
+                <RichTextEditor
+                  value={description}
+                  onChange={setDescription}
+                  placeholder="Breve descrição do vídeo..."
+                />
+              </div>
             </div>
             <Button type="submit" variant="navy" size="lg" disabled={loading}>
               {loading ? "A adicionar..." : "Adicionar Vídeo"}
