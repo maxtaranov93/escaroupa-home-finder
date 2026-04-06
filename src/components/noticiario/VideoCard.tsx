@@ -54,9 +54,10 @@ const VideoCard = ({ videoId, title, description, youtubeUrl, index }: VideoCard
             )}
 
             {description && title && (
-              <p className="text-foreground/60 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
-                {description}
-              </p>
+              <div
+                className="text-foreground/60 text-base md:text-lg leading-relaxed mb-8 max-w-lg prose prose-sm"
+                dangerouslySetInnerHTML={{ __html: description }}
+              />
             )}
 
             <motion.a
