@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Newspaper } from "lucide-react";
 
 import patriciaHero from "@/assets/patricia-noticiario-hero.png";
+import patriciaHeroMobile from "@/assets/patricia-noticiario-hero-mobile.png";
 
 interface Video {
   id: string;
@@ -60,14 +61,22 @@ const Noticiario = () => {
           <section className="relative overflow-hidden pt-24 lg:pt-0">
             {/* Full-width hero image */}
             <div className="absolute inset-0">
+              {/* Desktop image (with Patrícia) */}
               <img
                 src={patriciaHero}
                 alt="Patrícia Fava - Algarve"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover hidden lg:block"
+                loading="eager"
+              />
+              {/* Mobile/tablet image (landscape only) */}
+              <img
+                src={patriciaHeroMobile}
+                alt="Algarve"
+                className="w-full h-full object-cover lg:hidden"
                 loading="eager"
               />
               {/* Dark overlay for readability */}
-              <div className="absolute inset-0 bg-gradient-to-l from-navy/90 via-navy/70 to-navy/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/60 to-navy/30 lg:bg-gradient-to-l lg:from-navy/90 lg:via-navy/70 lg:to-navy/30" />
             </div>
 
             <div className="container mx-auto px-6 relative z-10 py-20 lg:py-32">
