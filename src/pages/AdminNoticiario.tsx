@@ -29,6 +29,7 @@ function extractVideoId(url: string): string | null {
 const AdminNoticiario = () => {
   const [videos, setVideos] = useState<Video[]>([]);
   const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
@@ -75,6 +76,7 @@ const AdminNoticiario = () => {
     setLoading(true);
     const { error } = await supabase.from("videos").insert({
       youtube_url: trimmedUrl,
+      title: title.trim() || null,
       description: description.trim() || null,
     });
 
@@ -83,6 +85,7 @@ const AdminNoticiario = () => {
     } else {
       toast({ title: "Vídeo adicionado!", description: "O vídeo já está visível no Noticiário." });
       setYoutubeUrl("");
+      setTitle("");
       setDescription("");
       fetchVideos();
     }
@@ -148,6 +151,17 @@ const AdminNoticiario = () => {
                 onChange={(e) => setYoutubeUrl(e.target.value)}
                 placeholder="https://youtube.com/shorts/..."
                 required
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="title" className="text-foreground">Título</Label>
+              <Input
+                id="title"
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Ex: Noticiário FAVA do Lar – Portimão"
                 className="mt-1"
               />
             </div>
