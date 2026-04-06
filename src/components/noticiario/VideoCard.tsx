@@ -47,13 +47,13 @@ const VideoCard = ({ videoId, title, description, youtubeUrl, index }: VideoCard
               Episódio {index + 1}
             </span>
 
-            {(title || description) && (
+            {title && (
               <h2 className="font-sans text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-4 leading-tight">
-                {title || description}
+                {title}
               </h2>
             )}
 
-            {description && title && (
+            {description && (
               <div
                 className="text-foreground/60 text-base md:text-lg leading-relaxed mb-8 max-w-lg prose prose-sm"
                 dangerouslySetInnerHTML={{ __html: description }}

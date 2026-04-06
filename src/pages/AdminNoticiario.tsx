@@ -29,6 +29,7 @@ function extractVideoId(url: string): string | null {
 const AdminNoticiario = () => {
   const [videos, setVideos] = useState<Video[]>([]);
   const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
@@ -75,6 +76,7 @@ const AdminNoticiario = () => {
     setLoading(true);
     const { error } = await supabase.from("videos").insert({
       youtube_url: trimmedUrl,
+      title: title.trim() || null,
       description: description.trim() || null,
     });
 
@@ -83,6 +85,7 @@ const AdminNoticiario = () => {
     } else {
       toast({ title: "Vídeo adicionado!", description: "O vídeo já está visível no Noticiário." });
       setYoutubeUrl("");
+      setTitle("");
       setDescription("");
       fetchVideos();
     }
@@ -152,6 +155,17 @@ const AdminNoticiario = () => {
               />
             </div>
             <div>
+              <Label htmlFor="title" className="text-foreground">Título</Label>
+              <Input
+                id="title"
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Ex: Noticiário FAVA do Lar – Portimão"
+                className="mt-1"
+              />
+            </div>
+            <div>
               <Label htmlFor="desc" className="text-foreground">Descrição (opcional)</Label>
               <div className="mt-1">
                 <RichTextEditor
@@ -200,9 +214,12 @@ const AdminNoticiario = () => {
                     )}
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                    {video.description && (
+                      {video.title && (
+                        <p className="text-foreground font-bold truncate">{video.title}</p>
+                      )}
+                      {video.description && (
                         <div
-                          className="text-foreground font-medium truncate prose prose-sm max-w-none"
+                          className="text-foreground/70 text-sm truncate mt-0.5"
                           dangerouslySetInnerHTML={{ __html: video.description }}
                         />
                       )}
