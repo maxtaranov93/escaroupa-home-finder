@@ -107,7 +107,7 @@ const Noticiario = () => {
                   <p className="text-muted-foreground/70 mt-2">Volte em breve para novidades!</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div className="space-y-8">
                   {videos.map((video, index) => {
                     const videoId = extractVideoId(video.youtube_url);
                     if (!videoId) return null;
@@ -118,16 +118,37 @@ const Noticiario = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: index * 0.05 }}
+                        className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
                       >
-                        <YouTubeFacade
-                          videoId={videoId}
-                          title={video.title || video.description || undefined}
-                        />
-                        {video.description && (
-                          <p className="mt-3 text-sm text-foreground/70 line-clamp-2">
-                            {video.description}
-                          </p>
-                        )}
+                        {/* Text content */}
+                        <div className="order-2 md:order-1">
+                          {(video.title || video.description) && (
+                            <h2 className="font-sans text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-4">
+                              {video.title || video.description}
+                            </h2>
+                          )}
+                          {video.description && video.title && (
+                            <p className="text-foreground/70 text-base leading-relaxed mb-6">
+                              {video.description}
+                            </p>
+                          )}
+                          <a
+                            href={video.youtube_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 bg-navy text-cream px-6 py-3 rounded-lg font-semibold hover:bg-navy/90 transition-colors"
+                          >
+                            Ver no YouTube
+                            <ExternalLink size={18} />
+                          </a>
+                        </div>
+                        {/* Video */}
+                        <div className="order-1 md:order-2 max-w-sm mx-auto w-full">
+                          <YouTubeFacade
+                            videoId={videoId}
+                            title={video.title || video.description || undefined}
+                          />
+                        </div>
                       </motion.div>
                     );
                   })}
