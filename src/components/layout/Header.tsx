@@ -54,7 +54,7 @@ const Header = () => {
   const textColorMuted = isLightPage ? "text-navy/80" : "text-cream/90";
   const bgColor = isMenuOpen 
     ? "bg-white shadow-lg" 
-    : isLightPage ? "bg-cream/95 backdrop-blur-sm shadow-sm" : hasScrolled ? "bg-navy/95 backdrop-blur-sm shadow-sm" : "bg-transparent";
+    : isLightPage ? "bg-cream/95 md:backdrop-blur-sm shadow-sm" : hasScrolled ? "bg-navy/95 md:backdrop-blur-sm shadow-sm" : "bg-transparent";
   
   const mobileMenuTextColor = "text-navy";
   const mobileMenuTextMuted = "text-navy/80";

@@ -7,7 +7,7 @@ import VideoCard from "@/components/noticiario/VideoCard";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { Newspaper } from "lucide-react";
-
+import { useIsMobile } from "@/hooks/use-mobile";
 import patriciaHero from "@/assets/patricia-noticiario-hero.png";
 import patriciaHeroMobile from "@/assets/patricia-noticiario-hero-mobile.png";
 
@@ -31,6 +31,7 @@ function extractVideoId(url: string): string | null {
 const Noticiario = () => {
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -85,52 +86,87 @@ const Noticiario = () => {
                 <div className="hidden lg:block" />
 
                 {/* Text on the right */}
-                <motion.div
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <motion.div
-                    className="flex items-center gap-3 mb-6"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <div className="w-12 h-12 rounded-full bg-gold/20 backdrop-blur-sm flex items-center justify-center">
-                      <Newspaper className="text-gold" size={24} />
+                {isMobile ? (
+                  <div>
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                        <Newspaper className="text-gold" size={24} />
+                      </div>
+                      <span className="text-gold font-sans font-semibold uppercase tracking-wider text-sm" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>
+                        Noticiário
+                      </span>
                     </div>
-                    <span className="text-gold font-sans font-semibold uppercase tracking-wider text-sm">
+                    <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-6 drop-shadow-lg">
                       Noticiário
-                    </span>
-                  </motion.div>
-                  <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-6 drop-shadow-lg">
-                    Noticiário
-                    <br />
-                    <span className="text-gold">Fava do Lar</span>
-                  </h1>
-                  <p className="text-cream/90 text-lg leading-relaxed max-w-lg drop-shadow-md">
-                    Acompanhe as últimas novidades, dicas e notícias do mercado
-                    imobiliário com a Patrícia Fava.
-                  </p>
-                  {videos.length > 0 && (
+                      <br />
+                      <span className="text-gold">Fava do Lar</span>
+                    </h1>
+                    <p className="text-cream/90 text-lg leading-relaxed max-w-lg drop-shadow-md">
+                      Acompanhe as últimas novidades, dicas e notícias do mercado
+                      imobiliário com a Patrícia Fava.
+                    </p>
+                    {videos.length > 0 && (
+                      <div className="flex items-center gap-6 mt-8">
+                        <div className="text-center">
+                          <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">{videos.length}</p>
+                          <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Episódios</p>
+                        </div>
+                        <div className="w-px h-10 bg-cream/30" />
+                        <div className="text-center">
+                          <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">100%</p>
+                          <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Gratuito</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0, x: 40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.7 }}
+                  >
                     <motion.div
-                      className="flex items-center gap-6 mt-8"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.6 }}
+                      className="flex items-center gap-3 mb-6"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.2 }}
                     >
-                      <div className="text-center">
-                        <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">{videos.length}</p>
-                        <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Episódios</p>
+                      <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                        <Newspaper className="text-gold" size={24} />
                       </div>
-                      <div className="w-px h-10 bg-cream/30" />
-                      <div className="text-center">
-                        <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">100%</p>
-                        <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Gratuito</p>
-                      </div>
+                      <span className="text-gold font-sans font-semibold uppercase tracking-wider text-sm">
+                        Noticiário
+                      </span>
                     </motion.div>
-                  )}
-                </motion.div>
+                    <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-6 drop-shadow-lg">
+                      Noticiário
+                      <br />
+                      <span className="text-gold">Fava do Lar</span>
+                    </h1>
+                    <p className="text-cream/90 text-lg leading-relaxed max-w-lg drop-shadow-md">
+                      Acompanhe as últimas novidades, dicas e notícias do mercado
+                      imobiliário com a Patrícia Fava.
+                    </p>
+                    {videos.length > 0 && (
+                      <motion.div
+                        className="flex items-center gap-6 mt-8"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.6 }}
+                      >
+                        <div className="text-center">
+                          <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">{videos.length}</p>
+                          <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Episódios</p>
+                        </div>
+                        <div className="w-px h-10 bg-cream/30" />
+                        <div className="text-center">
+                          <p className="text-gold font-sans font-bold text-3xl drop-shadow-md">100%</p>
+                          <p className="text-cream/70 text-xs font-sans uppercase tracking-wider mt-1">Gratuito</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </motion.div>
+                )}
               </div>
             </div>
           </section>
