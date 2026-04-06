@@ -5,7 +5,7 @@ import PageTransition from "@/components/PageTransition";
 import YouTubeFacade from "@/components/YouTubeFacade";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { Newspaper } from "lucide-react";
+import { Newspaper, ExternalLink } from "lucide-react";
 
 import patriciaPortrait from "@/assets/patricia-portrait-3.png";
 
