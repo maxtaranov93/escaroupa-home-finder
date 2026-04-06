@@ -120,8 +120,15 @@ const Noticiario = () => {
                         transition={{ duration: 0.4, delay: index * 0.05 }}
                         className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
                       >
+                        {/* Video */}
+                        <div className="order-1 md:order-1 max-w-sm mx-auto w-full">
+                          <YouTubeFacade
+                            videoId={videoId}
+                            title={video.title || video.description || undefined}
+                          />
+                        </div>
                         {/* Text content */}
-                        <div className="order-2 md:order-1">
+                        <div className="order-2 md:order-2">
                           {(video.title || video.description) && (
                             <h2 className="font-sans text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-4">
                               {video.title || video.description}
@@ -141,13 +148,6 @@ const Noticiario = () => {
                             Ver no YouTube
                             <ExternalLink size={18} />
                           </a>
-                        </div>
-                        {/* Video */}
-                        <div className="order-1 md:order-2 max-w-sm mx-auto w-full">
-                          <YouTubeFacade
-                            videoId={videoId}
-                            title={video.title || video.description || undefined}
-                          />
                         </div>
                       </motion.div>
                     );
