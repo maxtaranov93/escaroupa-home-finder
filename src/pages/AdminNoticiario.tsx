@@ -240,45 +240,74 @@ const AdminNoticiario = () => {
             <div className="space-y-4">
               {videos.map((video) => {
                 const videoId = extractVideoId(video.youtube_url);
+                const isEditing = editingId === video.id;
+
+                if (isEditing) {
+                  return (
+                    <div key={video.id} className="bg-background rounded-xl border-2 border-gold/40 p-5 shadow-sm space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-gold uppercase tracking-wider">A editar</span>
+                        <Button variant="ghost" size="icon" onClick={cancelEdit} className="text-muted-foreground">
+                          <X size={18} />
+                        </Button>
+                      </div>
+                      <div>
+                        <Label className="text-foreground">Link do YouTube</Label>
+                        <Input value={editUrl} onChange={(e) => setEditUrl(e.target.value)} className="mt-1" />
+                      </div>
+                      <div>
+                        <Label className="text-foreground">Título</Label>
+                        <Input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} className="mt-1" />
+                      </div>
+                      <div>
+                        <Label className="text-foreground">Descrição</Label>
+                        <div className="mt-1">
+                          <RichTextEditor value={editDescription} onChange={setEditDescription} placeholder="Descrição..." />
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button onClick={handleSaveEdit} disabled={saving} className="bg-navy text-cream hover:bg-navy-light">
+                          <Check size={16} className="mr-1" />
+                          {saving ? "A guardar..." : "Guardar"}
+                        </Button>
+                        <Button variant="ghost" onClick={cancelEdit}>Cancelar</Button>
+                      </div>
+                    </div>
+                  );
+                }
+
                 return (
                   <div
                     key={video.id}
                     className="bg-background rounded-xl border border-border/20 p-4 shadow-sm flex items-center gap-4"
                   >
-                    {/* Thumbnail */}
                     {videoId && (
                       <img
                         src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
-                        alt={video.description || "Vídeo"}
+                        alt={video.title || video.description || "Vídeo"}
                         className="w-24 h-16 object-cover rounded-lg shrink-0"
                       />
                     )}
-                    {/* Info */}
                     <div className="flex-1 min-w-0">
                       {video.title && (
                         <p className="text-foreground font-bold truncate">{video.title}</p>
                       )}
                       {video.description && (
-                        <div
-                          className="text-foreground/70 text-sm truncate mt-0.5"
-                          dangerouslySetInnerHTML={{ __html: video.description }}
-                        />
+                        <div className="text-foreground/70 text-sm truncate mt-0.5" dangerouslySetInnerHTML={{ __html: video.description }} />
                       )}
                       <p className="text-muted-foreground text-xs mt-1 truncate">{video.youtube_url}</p>
                       <p className="text-muted-foreground text-xs mt-0.5">
                         {new Date(video.created_at).toLocaleDateString("pt-PT")}
                       </p>
                     </div>
-                    {/* Delete */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive hover:bg-destructive/10 shrink-0"
-                      onClick={() => handleDelete(video.id)}
-                      disabled={deleting === video.id}
-                    >
-                      <Trash2 size={18} />
-                    </Button>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <Button variant="ghost" size="icon" className="text-foreground/60 hover:text-foreground" onClick={() => startEdit(video)}>
+                        <Pencil size={16} />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(video.id)} disabled={deleting === video.id}>
+                        <Trash2 size={16} />
+                      </Button>
+                    </div>
                   </div>
                 );
               })}
