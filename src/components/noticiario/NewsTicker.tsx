@@ -12,8 +12,8 @@ const NewsTicker = ({ titles }: NewsTickerProps) => {
   const items = [...titles, ...titles, ...titles, ...titles];
 
   return (
-    <div className="bg-navy-dark overflow-hidden py-3 border-b border-gold/20">
-      <div className="flex items-center">
+    <div className="bg-navy-dark overflow-hidden py-3 border-b border-gold/20 w-full">
+      <div className="flex items-center w-full">
         {/* Fixed label */}
         <div className="shrink-0 flex items-center gap-2 bg-gold text-navy px-4 py-1.5 font-sans font-bold text-xs uppercase tracking-widest z-10 mr-4">
           <Newspaper size={14} />
