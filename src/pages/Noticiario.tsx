@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/PageTransition";
-import YouTubeFacade from "@/components/YouTubeFacade";
+import NewsTicker from "@/components/noticiario/NewsTicker";
+import VideoCard from "@/components/noticiario/VideoCard";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { Newspaper, ExternalLink } from "lucide-react";
+import { Newspaper } from "lucide-react";
 
 import patriciaPortrait from "@/assets/patricia-portrait-3.png";
 
@@ -18,13 +19,10 @@ interface Video {
 }
 
 function extractVideoId(url: string): string | null {
-  // Handle shorts URLs
   const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/);
   if (shortsMatch) return shortsMatch[1];
-  // Handle regular URLs
   const regularMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]+)/);
   if (regularMatch) return regularMatch[1];
-  // Handle plain video ID
   if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
   return null;
 }
@@ -45,33 +43,71 @@ const Noticiario = () => {
     fetchVideos();
   }, []);
 
+  const tickerTitles = videos
+    .map((v) => v.title || v.description || "")
+    .filter(Boolean);
+
   return (
     <PageTransition>
       <div className="min-h-screen">
         <Header />
         <main>
           {/* Hero */}
-          <section className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20">
-            <div className="container mx-auto px-6">
+          <section className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20 relative overflow-hidden">
+            {/* Subtle background pattern */}
+            <div className="absolute inset-0 opacity-5">
+              <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-gold blur-3xl" />
+              <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-gold blur-3xl" />
+            </div>
+
+            <div className="container mx-auto px-6 relative z-10">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <motion.div
                   initial={{ opacity: 0, x: -40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.7 }}
                 >
-                  <div className="flex items-center gap-3 mb-6">
+                  <motion.div
+                    className="flex items-center gap-3 mb-6"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                  >
                     <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
                       <Newspaper className="text-gold" size={24} />
                     </div>
-                    <span className="text-gold font-sans font-semibold uppercase tracking-wider text-sm">Noticiário</span>
-                  </div>
+                    <span className="text-gold font-sans font-semibold uppercase tracking-wider text-sm">
+                      Noticiário
+                    </span>
+                  </motion.div>
                   <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl text-cream font-bold mb-6">
-                    Noticiário<br />
+                    Noticiário
+                    <br />
                     <span className="text-gold">Fava do Lar</span>
                   </h1>
                   <p className="text-cream/80 text-lg leading-relaxed max-w-lg">
-                    Acompanhe as últimas novidades, dicas e notícias do mercado imobiliário com a Patrícia Fava.
+                    Acompanhe as últimas novidades, dicas e notícias do mercado
+                    imobiliário com a Patrícia Fava.
                   </p>
+                  {/* Stats */}
+                  {videos.length > 0 && (
+                    <motion.div
+                      className="flex items-center gap-6 mt-8"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                    >
+                      <div className="text-center">
+                        <p className="text-gold font-sans font-bold text-3xl">{videos.length}</p>
+                        <p className="text-cream/50 text-xs font-sans uppercase tracking-wider mt-1">Episódios</p>
+                      </div>
+                      <div className="w-px h-10 bg-cream/20" />
+                      <div className="text-center">
+                        <p className="text-gold font-sans font-bold text-3xl">100%</p>
+                        <p className="text-cream/50 text-xs font-sans uppercase tracking-wider mt-1">Gratuito</p>
+                      </div>
+                    </motion.div>
+                  )}
                 </motion.div>
 
                 <motion.div
@@ -91,13 +127,24 @@ const Noticiario = () => {
             </div>
           </section>
 
-          {/* Videos Grid */}
+          {/* News Ticker */}
+          <NewsTicker titles={tickerTitles} />
+
+          {/* Videos */}
           <section className="bg-cream py-16 lg:py-24">
             <div className="container mx-auto px-6">
               {loading ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                  {Array.from({ length: 8 }).map((_, i) => (
-                    <div key={i} className="aspect-[9/16] rounded-lg bg-muted animate-pulse" />
+                <div className="space-y-12">
+                  {Array.from({ length: 3 }).map((_, i) => (
+                    <div key={i} className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+                      <div className="md:col-span-2 aspect-[9/16] max-w-xs mx-auto w-full rounded-xl bg-muted animate-pulse" />
+                      <div className="md:col-span-3 space-y-4">
+                        <div className="h-4 w-24 bg-muted rounded animate-pulse" />
+                        <div className="h-10 w-3/4 bg-muted rounded animate-pulse" />
+                        <div className="h-4 w-full bg-muted rounded animate-pulse" />
+                        <div className="h-12 w-44 bg-muted rounded-full animate-pulse mt-4" />
+                      </div>
+                    </div>
                   ))}
                 </div>
               ) : videos.length === 0 ? (
@@ -107,49 +154,19 @@ const Noticiario = () => {
                   <p className="text-muted-foreground/70 mt-2">Volte em breve para novidades!</p>
                 </div>
               ) : (
-                <div className="space-y-8">
+                <div className="space-y-20 lg:space-y-28">
                   {videos.map((video, index) => {
                     const videoId = extractVideoId(video.youtube_url);
                     if (!videoId) return null;
                     return (
-                      <motion.div
+                      <VideoCard
                         key={video.id}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: index * 0.05 }}
-                        className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
-                      >
-                        {/* Video */}
-                        <div className="order-1 md:order-1 max-w-sm mx-auto w-full">
-                          <YouTubeFacade
-                            videoId={videoId}
-                            title={video.title || video.description || undefined}
-                          />
-                        </div>
-                        {/* Text content */}
-                        <div className="order-2 md:order-2">
-                          {(video.title || video.description) && (
-                            <h2 className="font-sans text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-4">
-                              {video.title || video.description}
-                            </h2>
-                          )}
-                          {video.description && video.title && (
-                            <p className="text-foreground/70 text-base leading-relaxed mb-6">
-                              {video.description}
-                            </p>
-                          )}
-                          <a
-                            href={video.youtube_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-navy text-cream px-6 py-3 rounded-lg font-semibold hover:bg-navy/90 transition-colors"
-                          >
-                            Ver no YouTube
-                            <ExternalLink size={18} />
-                          </a>
-                        </div>
-                      </motion.div>
+                        videoId={videoId}
+                        title={video.title}
+                        description={video.description}
+                        youtubeUrl={video.youtube_url}
+                        index={index}
+                      />
                     );
                   })}
                 </div>
