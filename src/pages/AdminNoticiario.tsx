@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, LogOut, Newspaper, ExternalLink } from "lucide-react";
+import { Plus, Trash2, LogOut, Newspaper, ExternalLink, Pencil, Check, X } from "lucide-react";
 import favaDoLarLogo from "@/assets/fava-do-lar-logo.svg";
 
 interface Video {
@@ -33,6 +33,11 @@ const AdminNoticiario = () => {
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editDescription, setEditDescription] = useState("");
+  const [editUrl, setEditUrl] = useState("");
+  const [saving, setSaving] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -107,6 +112,42 @@ const AdminNoticiario = () => {
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/login");
+  };
+
+  const startEdit = (video: Video) => {
+    setEditingId(video.id);
+    setEditTitle(video.title || "");
+    setEditDescription(video.description || "");
+    setEditUrl(video.youtube_url);
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditTitle("");
+    setEditDescription("");
+    setEditUrl("");
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editingId) return;
+    setSaving(true);
+    const { error } = await supabase
+      .from("videos")
+      .update({
+        title: editTitle.trim() || null,
+        description: editDescription.trim() || null,
+        youtube_url: editUrl.trim(),
+      })
+      .eq("id", editingId);
+
+    if (error) {
+      toast({ title: "Erro", description: "Não foi possível guardar.", variant: "destructive" });
+    } else {
+      toast({ title: "Vídeo atualizado!" });
+      cancelEdit();
+      fetchVideos();
+    }
+    setSaving(false);
   };
 
   return (
