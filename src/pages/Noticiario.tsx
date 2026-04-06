@@ -149,11 +149,6 @@ const Noticiario = () => {
                             <ExternalLink size={18} />
                           </a>
                         </div>
-                          <YouTubeFacade
-                            videoId={videoId}
-                            title={video.title || video.description || undefined}
-                          />
-                        </div>
                       </motion.div>
                     );
                   })}
