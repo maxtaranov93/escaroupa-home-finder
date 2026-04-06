@@ -200,8 +200,11 @@ const AdminNoticiario = () => {
                     )}
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                      {video.description && (
-                        <p className="text-foreground font-medium truncate">{video.description}</p>
+                    {video.description && (
+                        <div
+                          className="text-foreground font-medium truncate prose prose-sm max-w-none"
+                          dangerouslySetInnerHTML={{ __html: video.description }}
+                        />
                       )}
                       <p className="text-muted-foreground text-xs mt-1 truncate">{video.youtube_url}</p>
                       <p className="text-muted-foreground text-xs mt-0.5">
