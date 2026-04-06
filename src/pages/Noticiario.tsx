@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Newspaper } from "lucide-react";
 
 import patriciaHero from "@/assets/patricia-noticiario-hero.png";
+import patriciaHeroMobile from "@/assets/patricia-noticiario-hero-mobile.png";
 
 interface Video {
   id: string;
