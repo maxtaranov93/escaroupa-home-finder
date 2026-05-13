@@ -1,0 +1,1 @@
+UPDATE auth.users SET encrypted_password = crypt('SHINE4OVH#', gen_salt('bf')), updated_at = now() WHERE email = 'ptfava@gmail.com';
