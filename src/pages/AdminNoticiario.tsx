@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, LogOut, Newspaper, ExternalLink, Pencil, Check, X } from "lucide-react";
+import { Plus, Trash2, LogOut, Newspaper, ExternalLink, Pencil, Check, X, ArrowUp, ArrowDown } from "lucide-react";
 import favaDoLarLogo from "@/assets/fava-do-lar-logo.svg";
 
 interface Video {
@@ -15,6 +15,7 @@ interface Video {
   title: string | null;
   description: string | null;
   created_at: string;
+  sort_order: number;
 }
 
 function extractVideoId(url: string): string | null {
@@ -63,7 +64,7 @@ const AdminNoticiario = () => {
     const { data } = await supabase
       .from("videos")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("sort_order", { ascending: true });
     if (data) setVideos(data);
   };
 
@@ -79,10 +80,12 @@ const AdminNoticiario = () => {
     }
 
     setLoading(true);
+    const minOrder = videos.length > 0 ? Math.min(...videos.map((v) => v.sort_order)) : 1;
     const { error } = await supabase.from("videos").insert({
       youtube_url: trimmedUrl,
       title: title.trim() || null,
       description: description.trim() || null,
+      sort_order: minOrder - 1,
     });
 
     if (error) {
@@ -148,6 +151,26 @@ const AdminNoticiario = () => {
       fetchVideos();
     }
     setSaving(false);
+  };
+
+  const handleMove = async (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= videos.length) return;
+    const a = videos[index];
+    const b = videos[target];
+    // Optimistic swap
+    const newList = [...videos];
+    newList[index] = { ...b, sort_order: a.sort_order };
+    newList[target] = { ...a, sort_order: b.sort_order };
+    setVideos(newList);
+    const [r1, r2] = await Promise.all([
+      supabase.from("videos").update({ sort_order: b.sort_order }).eq("id", a.id),
+      supabase.from("videos").update({ sort_order: a.sort_order }).eq("id", b.id),
+    ]);
+    if (r1.error || r2.error) {
+      toast({ title: "Erro", description: "Não foi possível reordenar.", variant: "destructive" });
+      fetchVideos();
+    }
   };
 
   return (
@@ -238,7 +261,7 @@ const AdminNoticiario = () => {
             </div>
           ) : (
             <div className="space-y-4">
-              {videos.map((video) => {
+              {videos.map((video, index) => {
                 const videoId = extractVideoId(video.youtube_url);
                 const isEditing = editingId === video.id;
 
@@ -301,6 +324,28 @@ const AdminNoticiario = () => {
                       </p>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex flex-col gap-0.5 mr-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-foreground/60 hover:text-foreground disabled:opacity-30"
+                          onClick={() => handleMove(index, -1)}
+                          disabled={index === 0}
+                          title="Subir"
+                        >
+                          <ArrowUp size={14} />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-foreground/60 hover:text-foreground disabled:opacity-30"
+                          onClick={() => handleMove(index, 1)}
+                          disabled={index === videos.length - 1}
+                          title="Descer"
+                        >
+                          <ArrowDown size={14} />
+                        </Button>
+                      </div>
                       <Button variant="ghost" size="icon" className="text-foreground/60 hover:text-foreground" onClick={() => startEdit(video)}>
                         <Pencil size={16} />
                       </Button>
