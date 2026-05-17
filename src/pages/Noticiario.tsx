@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -6,7 +6,7 @@ import NewsTicker from "@/components/noticiario/NewsTicker";
 import VideoCard from "@/components/noticiario/VideoCard";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { Newspaper } from "lucide-react";
+import { Newspaper, Calendar } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import patriciaHero from "@/assets/patricia-noticiario-hero.png";
 import patriciaHeroMobile from "@/assets/patricia-noticiario-hero-mobile.png";
@@ -31,6 +31,7 @@ function extractVideoId(url: string): string | null {
 const Noticiario = () => {
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedMonth, setSelectedMonth] = useState<string>("all");
   const isMobile = useIsMobile();
 
   useEffect(() => {
@@ -38,12 +39,41 @@ const Noticiario = () => {
       const { data } = await supabase
         .from("videos")
         .select("*")
-        .order("created_at", { ascending: false });
+        .order("sort_order", { ascending: true });
       if (data) setVideos(data);
       setLoading(false);
     };
     fetchVideos();
   }, []);
+
+  const MONTH_NAMES = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+  ];
+
+  const monthOptions = useMemo(() => {
+    const map = new Map<string, number>();
+    videos.forEach((v) => {
+      const d = new Date(v.created_at);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      map.set(key, (map.get(key) || 0) + 1);
+    });
+    return Array.from(map.entries())
+      .sort(([a], [b]) => (a < b ? 1 : -1))
+      .map(([key, count]) => {
+        const [y, m] = key.split("-");
+        return { key, label: `${MONTH_NAMES[parseInt(m, 10) - 1]} ${y}`, count };
+      });
+  }, [videos]);
+
+  const filteredVideos = useMemo(() => {
+    if (selectedMonth === "all") return videos;
+    return videos.filter((v) => {
+      const d = new Date(v.created_at);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      return key === selectedMonth;
+    });
+  }, [videos, selectedMonth]);
 
   const tickerTitles = videos
     .map((v, i) => ({
@@ -177,6 +207,38 @@ const Noticiario = () => {
           {/* Videos */}
           <section className="bg-cream py-16 lg:py-24">
             <div className="container mx-auto px-6">
+              {!loading && monthOptions.length > 0 && (
+                <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
+                  <div className="flex items-center gap-2 text-navy/70 mr-2">
+                    <Calendar size={16} />
+                    <span className="font-sans text-sm font-semibold uppercase tracking-wider">Arquivo</span>
+                  </div>
+                  <button
+                    onClick={() => setSelectedMonth("all")}
+                    className={`px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all ${
+                      selectedMonth === "all"
+                        ? "bg-navy text-cream shadow-md"
+                        : "bg-background text-navy/70 hover:text-navy border border-navy/15"
+                    }`}
+                  >
+                    Todos ({videos.length})
+                  </button>
+                  {monthOptions.map((m) => (
+                    <button
+                      key={m.key}
+                      onClick={() => setSelectedMonth(m.key)}
+                      className={`px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all ${
+                        selectedMonth === m.key
+                          ? "bg-navy text-cream shadow-md"
+                          : "bg-background text-navy/70 hover:text-navy border border-navy/15"
+                      }`}
+                    >
+                      {m.label} ({m.count})
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {loading ? (
                 <div className="space-y-12">
                   {Array.from({ length: 3 }).map((_, i) => (
@@ -191,15 +253,17 @@ const Noticiario = () => {
                     </div>
                   ))}
                 </div>
-              ) : videos.length === 0 ? (
+              ) : filteredVideos.length === 0 ? (
                 <div className="text-center py-20">
                   <Newspaper className="text-muted-foreground mx-auto mb-4" size={48} />
-                  <p className="text-muted-foreground text-lg">Ainda não há vídeos publicados.</p>
+                  <p className="text-muted-foreground text-lg">
+                    {videos.length === 0 ? "Ainda não há vídeos publicados." : "Nenhum vídeo neste mês."}
+                  </p>
                   <p className="text-muted-foreground/70 mt-2">Volte em breve para novidades!</p>
                 </div>
               ) : (
                 <div className="space-y-20 lg:space-y-28">
-                  {videos.map((video, index) => {
+                  {filteredVideos.map((video, index) => {
                     const videoId = extractVideoId(video.youtube_url);
                     if (!videoId) return null;
                     return (
