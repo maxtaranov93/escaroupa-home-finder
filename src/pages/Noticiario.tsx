@@ -67,6 +67,13 @@ const Noticiario = () => {
       });
   }, [videos]);
 
+  const normalize = (s: string) =>
+    s
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/<[^>]*>/g, " ")
+      .toLowerCase();
+
   const filteredVideos = useMemo(() => {
     let result = videos;
     if (selectedMonth !== "all") {
@@ -77,11 +84,11 @@ const Noticiario = () => {
       });
     }
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
+      const q = normalize(searchQuery).trim();
       result = result.filter(
         (v) =>
-          (v.title && v.title.toLowerCase().includes(q)) ||
-          (v.description && v.description.toLowerCase().includes(q))
+          (v.title && normalize(v.title).includes(q)) ||
+          (v.description && normalize(v.description).includes(q))
       );
     }
     return result;
