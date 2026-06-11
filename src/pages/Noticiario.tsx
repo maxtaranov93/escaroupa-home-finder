@@ -301,9 +301,10 @@ const Noticiario = () => {
                 </div>
               ) : (
                 <div className="space-y-20 lg:space-y-28">
-                  {filteredVideos.map((video, index) => {
+                  {filteredVideos.map((video) => {
                     const videoId = extractVideoId(video.youtube_url);
                     if (!videoId) return null;
+                    const originalIndex = videos.findIndex((v) => v.id === video.id);
                     return (
                       <VideoCard
                         key={video.id}
@@ -311,7 +312,7 @@ const Noticiario = () => {
                         title={video.title}
                         description={video.description}
                         youtubeUrl={video.youtube_url}
-                        index={index}
+                        index={originalIndex}
                       />
                     );
                   })}
