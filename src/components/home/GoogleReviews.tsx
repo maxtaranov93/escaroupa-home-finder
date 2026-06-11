@@ -3,10 +3,34 @@ import { Star } from "lucide-react";
 
 const reviews = [
   {
+    name: "Paulo Mendes",
+    rating: 5,
+    time: "há 1 semana",
+    text: "A melhor experiência que tive com mediação imobiliária. Transparência e dedicação do início ao fim.",
+  },
+  {
+    name: "Miguel Santos",
+    rating: 5,
+    time: "há 2 semanas",
+    text: "Processo rápido e sem complicações. A Patrícia é muito atenciosa e está sempre disponível para esclarecer dúvidas.",
+  },
+  {
     name: "Ricardo Fernandes",
     rating: 5,
-    time: "há 2 meses",
+    time: "há 1 mês",
     text: "Excelente profissional! A Patrícia acompanhou todo o processo de venda do meu apartamento com muita dedicação e profissionalismo. Recomendo vivamente!",
+  },
+  {
+    name: "João Pedro Silva",
+    rating: 5,
+    time: "há 1 mês",
+    text: "Profissionalismo e simpatia. A Patrícia ajudou-nos a encontrar a casa perfeita em Portimão. Recomendo!",
+  },
+  {
+    name: "Rui Costa",
+    rating: 5,
+    time: "há 2 meses",
+    text: "Serviço 5 estrelas! Muito profissional e sempre disponível. Obrigado por tudo!",
   },
   {
     name: "Ana Sofia Costa",
@@ -15,10 +39,10 @@ const reviews = [
     text: "A equipa Fava do Lar foi excepcional. Desde o primeiro contacto até à escritura, tudo foi tratado com a maior eficiência. Muito obrigada!",
   },
   {
-    name: "Miguel Santos",
+    name: "Marta Rodrigues",
     rating: 5,
-    time: "há 1 mês",
-    text: "Processo rápido e sem complicações. A Patrícia é muito atenciosa e está sempre disponível para esclarecer dúvidas.",
+    time: "há 3 meses",
+    text: "Excelente acompanhamento durante todo o processo de compra. A equipa Fava do Lar é muito competente.",
   },
   {
     name: "Carla Oliveira",
@@ -27,34 +51,10 @@ const reviews = [
     text: "Vendemos a nossa moradia em tempo recorde! A estratégia de marketing foi impecável. Muito satisfeitos com o serviço.",
   },
   {
-    name: "João Pedro Silva",
-    rating: 5,
-    time: "há 2 meses",
-    text: "Profissionalismo e simpatia. A Patrícia ajudou-nos a encontrar a casa perfeita em Portimão. Recomendo!",
-  },
-  {
-    name: "Marta Rodrigues",
-    rating: 5,
-    time: "há 3 meses",
-    text: "Excelente acompanhamento durante todo o processo de compra. A equipa Fava do Lar é muito competente.",
-  },
-  {
-    name: "Paulo Mendes",
-    rating: 5,
-    time: "há 1 mês",
-    text: "A melhor experiência que tive com mediação imobiliária. Transparência e dedicação do início ao fim.",
-  },
-  {
     name: "Sofia Almeida",
     rating: 5,
     time: "há 5 meses",
     text: "A Patrícia superou as nossas expectativas. Conseguiu vender o nosso imóvel acima do valor esperado!",
-  },
-  {
-    name: "Rui Costa",
-    rating: 5,
-    time: "há 2 meses",
-    text: "Serviço 5 estrelas! Muito profissional e sempre disponível. Obrigado por tudo!",
   },
 ];
 
