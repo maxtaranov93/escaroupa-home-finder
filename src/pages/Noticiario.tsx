@@ -282,9 +282,15 @@ const Noticiario = () => {
                 <div className="text-center py-20">
                   <Newspaper className="text-muted-foreground mx-auto mb-4" size={48} />
                   <p className="text-muted-foreground text-lg">
-                    {videos.length === 0 ? "Ainda não há vídeos publicados." : "Nenhum vídeo neste mês."}
+                    {videos.length === 0
+                      ? "Ainda não há vídeos publicados."
+                      : searchQuery.trim()
+                      ? "Nenhum vídeo corresponde à pesquisa."
+                      : "Nenhum vídeo neste mês."}
                   </p>
-                  <p className="text-muted-foreground/70 mt-2">Volte em breve para novidades!</p>
+                  <p className="text-muted-foreground/70 mt-2">
+                    {searchQuery.trim() ? "Tente outro termo de pesquisa." : "Volte em breve para novidades!"}
+                  </p>
                 </div>
               ) : (
                 <div className="space-y-20 lg:space-y-28">
