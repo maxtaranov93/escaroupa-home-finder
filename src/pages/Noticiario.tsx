@@ -32,6 +32,7 @@ const Noticiario = () => {
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const isMobile = useIsMobile();
 
   useEffect(() => {
@@ -67,13 +68,24 @@ const Noticiario = () => {
   }, [videos]);
 
   const filteredVideos = useMemo(() => {
-    if (selectedMonth === "all") return videos;
-    return videos.filter((v) => {
-      const d = new Date(v.created_at);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-      return key === selectedMonth;
-    });
-  }, [videos, selectedMonth]);
+    let result = videos;
+    if (selectedMonth !== "all") {
+      result = result.filter((v) => {
+        const d = new Date(v.created_at);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        return key === selectedMonth;
+      });
+    }
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      result = result.filter(
+        (v) =>
+          (v.title && v.title.toLowerCase().includes(q)) ||
+          (v.description && v.description.toLowerCase().includes(q))
+      );
+    }
+    return result;
+  }, [videos, selectedMonth, searchQuery]);
 
   const tickerTitles = videos
     .map((v, i) => ({
@@ -208,34 +220,47 @@ const Noticiario = () => {
           <section className="bg-cream py-16 lg:py-24">
             <div className="container mx-auto px-6">
               {!loading && monthOptions.length > 0 && (
-                <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
-                  <div className="flex items-center gap-2 text-navy/70 mr-2">
-                    <Calendar size={16} />
-                    <span className="font-sans text-sm font-semibold uppercase tracking-wider">Arquivo</span>
-                  </div>
-                  <button
-                    onClick={() => setSelectedMonth("all")}
-                    className={`px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all ${
-                      selectedMonth === "all"
-                        ? "bg-navy text-cream shadow-md"
-                        : "bg-background text-navy/70 hover:text-navy border border-navy/15"
-                    }`}
-                  >
-                    Todos ({videos.length})
-                  </button>
-                  {monthOptions.map((m) => (
+                <div className="mb-6">
+                  <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
+                    <div className="flex items-center gap-2 text-navy/70 mr-2">
+                      <Calendar size={16} />
+                      <span className="font-sans text-sm font-semibold uppercase tracking-wider">Arquivo</span>
+                    </div>
                     <button
-                      key={m.key}
-                      onClick={() => setSelectedMonth(m.key)}
+                      onClick={() => setSelectedMonth("all")}
                       className={`px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all ${
-                        selectedMonth === m.key
+                        selectedMonth === "all"
                           ? "bg-navy text-cream shadow-md"
                           : "bg-background text-navy/70 hover:text-navy border border-navy/15"
                       }`}
                     >
-                      {m.label} ({m.count})
+                      Todos ({videos.length})
                     </button>
-                  ))}
+                    {monthOptions.map((m) => (
+                      <button
+                        key={m.key}
+                        onClick={() => setSelectedMonth(m.key)}
+                        className={`px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all ${
+                          selectedMonth === m.key
+                            ? "bg-navy text-cream shadow-md"
+                            : "bg-background text-navy/70 hover:text-navy border border-navy/15"
+                        }`}
+                      >
+                        {m.label} ({m.count})
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative max-w-md mx-auto">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-navy/40" size={18} />
+                    <input
+                      type="text"
+                      placeholder="Pesquisar tema..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-full bg-background border border-navy/15 text-navy placeholder:text-navy/40 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy/30 transition-all"
+                    />
+                  </div>
                 </div>
               )}
 
