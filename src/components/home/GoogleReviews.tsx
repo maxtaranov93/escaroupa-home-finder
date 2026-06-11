@@ -59,6 +59,8 @@ const reviews = [
 ];
 
 const GoogleReviews = () => {
+  const displayedReviews = reviews.slice(0, 9);
+
   return (
     <section className="bg-cream py-16 md:py-24">
       <div className="container mx-auto px-6">
@@ -86,15 +88,18 @@ const GoogleReviews = () => {
             </div>
           </div>
           <p className="text-navy/60">Críticas no Google</p>
+        </motion.div>
+
+        <div className="flex justify-center mb-10">
           <a
             href="https://www.google.com/search?sca_esv=a5908d9afcf34126&sxsrf=ANbL-n5ZTp_jGd-HOug0aCKvaP6KWKqD8Q:1769713149070&uds=ALYpb_ncDc7jTlmw6Mmq7NjuX5c-8BaZVFh6OG9x4Q_sXn_HIUmdDAMRKjyP86D7URWCJv5znxy7BPcM9SfNCmLfF0Gz3QtxfQzSm7dbxhkRxXTKCtQAFI79K2SSCUgkbYJXkicRm6nvY7P-E67Sn08qZif76uzToref75NSF_WluBqpNT_T4P8WDdG97qvTT57rPN0vOS89&q=FAVA+DO+LAR+-+REMAX+VANGUARD+Portim%C3%A3o+Cr%C3%ADticas&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOaBN-OrfwCEMPvkMyLtQSPfSbCPfG_yknKYKKW2doAGCdQTRTKhkKzGkiXOJtASwVKPUYaRost0stNIBHJ15wlaaqb3hrkr4zhHilpP23KMiUcCaEE9KA3D8DudwTpWHHTBejkc%3D&hl=pt-PT&sa=X&ved=2ahUKEwja-Oqct7GSAxX1NvsDHfxCOe8Q_4MLegQISxAO&biw=1920&bih=911&dpr=1&aic=0"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-navy/80 hover:text-navy underline text-sm mt-2 inline-block"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-navy text-white rounded-full text-sm font-medium hover:bg-navy/90 transition-colors"
           >
             Ver todas as críticas no Google
           </a>
-        </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {reviews.map((review, index) => (
