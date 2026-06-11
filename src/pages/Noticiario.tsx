@@ -6,7 +6,7 @@ import NewsTicker from "@/components/noticiario/NewsTicker";
 import VideoCard from "@/components/noticiario/VideoCard";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { Newspaper, Calendar } from "lucide-react";
+import { Newspaper, Calendar, Search } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import patriciaHero from "@/assets/patricia-noticiario-hero.png";
 import patriciaHeroMobile from "@/assets/patricia-noticiario-hero-mobile.png";
