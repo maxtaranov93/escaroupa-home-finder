@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      properties: {
+        Row: {
+          area: string | null
+          bathrooms: string | null
+          bedrooms: string | null
+          created_at: string
+          description: string | null
+          id: string
+          location: string | null
+          photos: Json
+          price: string | null
+          remax_url: string | null
+          title: string
+          typology: string | null
+        }
+        Insert: {
+          area?: string | null
+          bathrooms?: string | null
+          bedrooms?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          location?: string | null
+          photos?: Json
+          price?: string | null
+          remax_url?: string | null
+          title?: string
+          typology?: string | null
+        }
+        Update: {
+          area?: string | null
+          bathrooms?: string | null
+          bedrooms?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          location?: string | null
+          photos?: Json
+          price?: string | null
+          remax_url?: string | null
+          title?: string
+          typology?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
