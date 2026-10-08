@@ -183,6 +183,9 @@ const AdminNoticiario = () => {
             <span className="text-cream/60 text-sm hidden sm:block">Gestão de Noticiário</span>
           </div>
           <div className="flex items-center gap-3">
+            <Button variant="ghost" size="sm" className="text-cream/70 hover:text-cream" onClick={() => navigate("/admin/imoveis")}>
+              Imóveis
+            </Button>
             <Button variant="ghost" size="sm" className="text-cream/70 hover:text-cream" onClick={() => window.open("/noticiario", "_blank")}>
               <ExternalLink size={16} className="mr-1" />
               Ver Página

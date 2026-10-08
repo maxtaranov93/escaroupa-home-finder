@@ -14,6 +14,7 @@ import TermosUtilizacao from "./pages/TermosUtilizacao";
 import Noticiario from "./pages/Noticiario";
 import Login from "./pages/Login";
 import AdminNoticiario from "./pages/AdminNoticiario";
+import AdminImoveis from "./pages/AdminImoveis";
 import NotFound from "./pages/NotFound";
 import FloatingActions from "./components/FloatingActions";
 import ScrollToTop from "./components/ScrollToTop";
@@ -36,6 +37,7 @@ const AnimatedRoutes = () => {
         <Route path="/termos" element={<TermosUtilizacao />} />
         <Route path="/login" element={<Login />} />
         <Route path="/admin/noticiario" element={<AdminNoticiario />} />
+        <Route path="/admin/imoveis" element={<AdminImoveis />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
