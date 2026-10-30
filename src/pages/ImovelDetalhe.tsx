@@ -14,7 +14,7 @@ interface Property {
   typology: string | null; area: string | null; bathrooms: string | null; property_type: string | null; photos: Photo[];
 }
 
-const pill = "w-full rounded-full border border-navy/30 bg-background px-5 h-12 text-sm text-navy placeholder:text-navy/50 focus:outline-none focus:border-gold";
+const pill = "w-full rounded-full border border-navy/30 bg-background px-5 h-12 text-sm text-navy placeholder:text-navy/50 focus:outline-none focus:border-primary";
 
 const ImovelDetalhe = () => {
   const { id } = useParams();
@@ -127,13 +127,13 @@ const ImovelDetalhe = () => {
 
               {/* Title block */}
               <section className="container mx-auto px-6 pt-14 pb-10 text-center">
-                <Link to="/imoveis" className="inline-flex items-center gap-1 text-xs text-navy/60 hover:text-gold mb-6 uppercase tracking-wider"><ArrowLeft size={14} /> Todos os imóveis</Link>
+                <Link to="/imoveis" className="inline-flex items-center gap-1 text-xs text-navy/60 hover:text-primary mb-6 uppercase tracking-wider"><ArrowLeft size={14} /> Todos os imóveis</Link>
                 <h1 className="text-2xl md:text-4xl uppercase tracking-wide text-navy font-light max-w-5xl mx-auto leading-tight">{p.title}</h1>
-                {p.location && <p className="text-gold flex items-center justify-center gap-1 mt-4"><MapPin size={16} />{p.location}</p>}
+                {p.location && <p className="text-primary flex items-center justify-center gap-1 mt-4"><MapPin size={16} />{p.location}</p>}
                 <div className="flex items-center justify-center gap-4 mt-4 text-navy">
                   <span>Venda</span>
                   <span className="text-lg">{p.price || "Sob consulta"}</span>
-                  <span className="bg-gold text-navy rounded-full px-5 py-1 text-sm font-medium">Disponível</span>
+                  <span className="bg-primary text-primary-foreground rounded-full px-5 py-1 text-sm font-medium">Disponível</span>
                 </div>
                 {icons.length > 0 && (
                   <div className="flex flex-wrap justify-center gap-10 md:gap-14 mt-10">
@@ -172,23 +172,23 @@ const ImovelDetalhe = () => {
                 <aside className="space-y-6 lg:sticky lg:top-28 h-fit">
                   <div className="bg-background border border-navy/10 p-6">
                     <div className="flex items-baseline justify-between border-b border-navy pb-3">
-                      <h3 className="font-serif text-3xl text-gold">Preço</h3><span className="text-sm text-navy">Venda</span>
+                      <h3 className="font-serif text-3xl text-primary">Preço</h3><span className="text-sm text-navy">Venda</span>
                     </div>
                     <div className="flex justify-between py-4 text-sm"><span className="text-navy/80">Preço do Imóvel</span><span className="font-semibold text-navy">{p.price || "Sob consulta"}</span></div>
                     <a href="tel:+351924070017" className="flex items-center justify-center gap-2 h-12 rounded-full bg-navy text-cream text-sm hover:bg-navy/90"><Phone size={16} />+351 924 070 017</a>
                   </div>
 
                   <form onSubmit={submit} className="bg-background border border-navy/10 p-6 space-y-3">
-                    <h3 className="font-serif text-3xl text-gold mb-4">Pedido de Contacto</h3>
+                    <h3 className="font-serif text-3xl text-primary mb-4">Pedido de Contacto</h3>
                     <input name="firstName" value={formData.firstName} onChange={handleChange} required maxLength={100} placeholder="Nome*" className={pill} />
                     <input name="email" type="email" value={formData.email} onChange={handleChange} required maxLength={255} placeholder="Email*" className={pill} />
                     <input name="phone" value={formData.phone} onChange={handleChange} required maxLength={30} placeholder="Telefone*" className={pill} />
                     <textarea name="message" value={formData.message} onChange={handleChange} required maxLength={1000} rows={4} placeholder="Mensagem*" className={`${pill} h-auto py-3 rounded-3xl resize-none`} />
                     <label className="flex gap-2 text-xs text-navy/70 items-start">
                       <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5" />
-                      <span>Declaro que li e aceito a <Link to="/privacidade" className="text-gold underline">Política de Privacidade</Link>.</span>
+                      <span>Declaro que li e aceito a <Link to="/privacidade" className="text-primary underline">Política de Privacidade</Link>.</span>
                     </label>
-                    <button type="submit" disabled={isSubmitting} className="w-full h-12 rounded-full bg-gold text-navy font-medium hover:bg-gold/90 disabled:opacity-60">
+                    <button type="submit" disabled={isSubmitting} className="w-full h-12 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 disabled:opacity-60">
                       {isSubmitting ? "A enviar..." : "Enviar"}
                     </button>
                   </form>
