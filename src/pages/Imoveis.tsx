@@ -40,7 +40,7 @@ const Imoveis = () => {
     (!q || norm([i.title, i.location, i.typology, i.property_type].join(" ")).includes(norm(q)))
   );
 
-  const field = "h-12 w-full rounded-full border border-navy/15 bg-background px-5 text-sm text-navy focus:outline-none focus:border-gold";
+  const field = "h-12 w-full rounded-full border border-navy/15 bg-background px-5 text-sm text-navy focus:outline-none focus:border-primary";
 
   return (
     <PageTransition>
@@ -58,7 +58,7 @@ const Imoveis = () => {
 
         <main className="container mx-auto px-6 py-16 md:py-20">
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 mb-6">
-            <h2 className="font-serif text-3xl md:text-4xl text-gold lg:w-1/3">O que procura?</h2>
+            <h2 className="font-serif text-3xl md:text-4xl text-primary lg:w-1/3">O que procura?</h2>
             <div className="relative flex-1">
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar por título, zona..." className={`${field} pr-12`} />
               <Search size={18} className="absolute right-5 top-1/2 -translate-y-1/2 text-navy/50" />
@@ -98,7 +98,7 @@ const Imoveis = () => {
                     </div>
                     <div className="pt-5">
                       {p.location && <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1 mb-2"><MapPin size={12} />{p.location}</p>}
-                      <h3 className="font-serif text-2xl text-navy leading-snug mb-3 line-clamp-2 group-hover:text-gold transition-colors">{p.title}</h3>
+                      <h3 className="font-serif text-2xl text-navy leading-snug mb-3 line-clamp-2 group-hover:text-primary transition-colors">{p.title}</h3>
                       <div className="flex gap-5 text-sm text-muted-foreground mb-4">
                         {p.typology && <span>{p.typology}</span>}
                         {p.area && <span className="flex items-center gap-1"><Ruler size={14} />{p.area}</span>}
@@ -106,7 +106,7 @@ const Imoveis = () => {
                       </div>
                       <div className="flex items-center justify-between border-t border-navy/10 pt-4">
                         <span className="text-xl font-semibold text-navy">{p.price || "Sob consulta"}</span>
-                        <span className="text-sm text-gold flex items-center gap-1 group-hover:gap-2 transition-all">Ver imóvel <ArrowRight size={16} /></span>
+                        <span className="text-sm text-primary flex items-center gap-1 group-hover:gap-2 transition-all">Ver imóvel <ArrowRight size={16} /></span>
                       </div>
                     </div>
                   </Link>
