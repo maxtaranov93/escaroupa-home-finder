@@ -26,14 +26,9 @@ const Footer = () => {
                 <Link to="/sobre" className="text-cream/70 hover:text-cream transition-colors">
                   Sobre mim
                 </Link>
-                <a 
-                  href="https://remax.pt/pt/agente/patricia-fava/127041002"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cream/70 hover:text-cream transition-colors"
-                >
+                <Link to="/imoveis" className="text-cream/70 hover:text-cream transition-colors">
                   Imóveis
-                </a>
+                </Link>
                 <Link to="/noticiario" className="text-cream/70 hover:text-cream transition-colors">
                   Noticiário
                 </Link>

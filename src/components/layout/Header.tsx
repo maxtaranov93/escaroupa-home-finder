@@ -12,12 +12,12 @@ const Header = () => {
   const location = useLocation();
   
   // Check if on a page with light background
-  const isLightPage = ["/contacto", "/privacidade", "/termos", "/avaliar-imovel", "/trabalha-comigo"].includes(location.pathname);
+  const isLightPage = ["/contacto", "/privacidade", "/termos", "/avaliar-imovel", "/trabalha-comigo"].includes(location.pathname) || location.pathname.startsWith("/imoveis");
 
-  const navLinks = [
+  const navLinks: { name: string; path: string; external?: boolean }[] = [
     { name: "Início", path: "/" },
     { name: "Sobre Mim", path: "/sobre" },
-    { name: "Imóveis", path: "/imoveis", external: true },
+    { name: "Imóveis", path: "/imoveis" },
     { name: "Noticiário", path: "/noticiario" },
     { name: "Avaliar Imóvel", path: "/avaliar-imovel" },
     { name: "Trabalha Comigo", path: "/trabalha-comigo" },
