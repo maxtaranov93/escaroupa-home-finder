@@ -25,6 +25,7 @@ export type Database = {
           location: string | null
           photos: Json
           price: string | null
+          property_type: string | null
           remax_url: string | null
           title: string
           typology: string | null
@@ -39,6 +40,7 @@ export type Database = {
           location?: string | null
           photos?: Json
           price?: string | null
+          property_type?: string | null
           remax_url?: string | null
           title?: string
           typology?: string | null
@@ -53,6 +55,7 @@ export type Database = {
           location?: string | null
           photos?: Json
           price?: string | null
+          property_type?: string | null
           remax_url?: string | null
           title?: string
           typology?: string | null
