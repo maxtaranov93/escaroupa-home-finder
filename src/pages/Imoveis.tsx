@@ -1,3 +1,4 @@
+import { formatPrice, formatArea } from "@/lib/format";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -101,11 +102,11 @@ const Imoveis = () => {
                       <h3 className="font-serif text-2xl text-navy leading-snug mb-3 line-clamp-2 group-hover:text-primary transition-colors">{p.title}</h3>
                       <div className="flex gap-5 text-sm text-muted-foreground mb-4">
                         {p.typology && <span>{p.typology}</span>}
-                        {p.area && <span className="flex items-center gap-1"><Ruler size={14} />{p.area}</span>}
+                        {p.area && <span className="flex items-center gap-1"><Ruler size={14} />{formatArea(p.area)}</span>}
                         {p.bathrooms && <span className="flex items-center gap-1"><Bath size={14} />{p.bathrooms}</span>}
                       </div>
                       <div className="flex items-center justify-between border-t border-navy/10 pt-4">
-                        <span className="text-xl font-semibold text-navy">{p.price || "Sob consulta"}</span>
+                        <span className="text-xl font-semibold text-navy">{formatPrice(p.price) || "Sob consulta"}</span>
                         <span className="text-sm text-primary flex items-center gap-1 group-hover:gap-2 transition-all">Ver imóvel <ArrowRight size={16} /></span>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+import { formatPrice, formatArea } from "@/lib/format";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -73,11 +74,11 @@ const ImovelDetalhe = () => {
     { icon: BedDouble, v: p.typology },
     { icon: Bath, v: p.bathrooms && `${p.bathrooms} WC` },
     { icon: Building2, v: p.property_type },
-    { icon: Ruler, v: p.area },
+    { icon: Ruler, v: formatArea(p.area) },
   ].filter((s) => s.v) : [];
   const details = p ? [
-    ["Natureza", p.property_type], ["Tipologia", p.typology], ["Área", p.area],
-    ["Casas de banho", p.bathrooms], ["Localização", p.location], ["Preço", p.price],
+    ["Natureza", p.property_type], ["Tipologia", p.typology], ["Área", formatArea(p.area)],
+    ["Casas de banho", p.bathrooms], ["Localização", p.location], ["Preço", formatPrice(p.price)],
   ].filter(([, v]) => v) : [];
 
   const submit = (e: React.FormEvent) => {
@@ -132,7 +133,7 @@ const ImovelDetalhe = () => {
                 {p.location && <p className="text-primary flex items-center justify-center gap-1 mt-4"><MapPin size={16} />{p.location}</p>}
                 <div className="flex items-center justify-center gap-4 mt-4 text-navy">
                   <span>Venda</span>
-                  <span className="text-lg">{p.price || "Sob consulta"}</span>
+                  <span className="text-lg">{formatPrice(p.price) || "Sob consulta"}</span>
                   <span className="bg-primary text-primary-foreground rounded-full px-5 py-1 text-sm font-medium">Disponível</span>
                 </div>
                 {icons.length > 0 && (
@@ -174,7 +175,7 @@ const ImovelDetalhe = () => {
                     <div className="flex items-baseline justify-between border-b border-navy pb-3">
                       <h3 className="font-serif text-3xl text-primary">Preço</h3><span className="text-sm text-navy">Venda</span>
                     </div>
-                    <div className="flex justify-between py-4 text-sm"><span className="text-navy/80">Preço do Imóvel</span><span className="font-semibold text-navy">{p.price || "Sob consulta"}</span></div>
+                    <div className="flex justify-between py-4 text-sm"><span className="text-navy/80">Preço do Imóvel</span><span className="font-semibold text-navy">{formatPrice(p.price) || "Sob consulta"}</span></div>
                     <a href="tel:+351924070017" className="flex items-center justify-center gap-2 h-12 rounded-full bg-navy text-cream text-sm hover:bg-navy/90"><Phone size={16} />+351 924 070 017</a>
                   </div>
 
