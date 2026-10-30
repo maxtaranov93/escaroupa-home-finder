@@ -4,8 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/PageTransition";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, MapPin, Phone, ChevronLeft, ChevronRight, Ruler, Bath, Home, Building2 } from "lucide-react";
+import { useContactForm } from "@/hooks/useContactForm";
+import { ArrowLeft, MapPin, Phone, ChevronLeft, ChevronRight, Ruler, Bath, BedDouble, Building2, Facebook, MessageCircle, Link2 } from "lucide-react";
+import { toast } from "sonner";
 
 type Photo = { path: string; url: string };
 interface Property {
@@ -13,27 +14,39 @@ interface Property {
   typology: string | null; area: string | null; bathrooms: string | null; property_type: string | null; photos: Photo[];
 }
 
+const pill = "w-full rounded-full border border-navy/30 bg-background px-5 h-12 text-sm text-navy placeholder:text-navy/50 focus:outline-none focus:border-gold";
+
 const ImovelDetalhe = () => {
   const { id } = useParams();
   const [p, setP] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
   const [active, setActive] = useState(0);
   const thumbs = useRef<HTMLDivElement>(null);
+  const { formData, setFormData, isSubmitting, handleChange, handleSubmit } = useContactForm() as ReturnType<typeof useContactForm> & { setFormData?: never };
+  const [agree, setAgree] = useState(false);
 
   useEffect(() => {
     if (!id) return;
     supabase.from("properties").select("*").eq("id", id).maybeSingle().then(({ data }) => {
-      setP(data as unknown as Property | null);
+      const d = data as unknown as Property | null;
+      setP(d);
       setLoading(false);
-      if (data) document.title = `${(data as { title: string }).title} | Fava do Lar`;
+      if (d) document.title = `${d.title} | Fava do Lar`;
     });
   }, [id]);
+
+  useEffect(() => {
+    if (p && !formData.message) handleChange({ target: { name: "message", value: `Olá, gostaria de saber mais sobre o imóvel "${p.title}".` } } as React.ChangeEvent<HTMLTextAreaElement>);
+    if (p && !formData.type) handleChange({ target: { name: "type", value: "Interesse em imóvel" } } as React.ChangeEvent<HTMLInputElement>);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p]);
 
   const n = p?.photos?.length || 0;
   const go = (d: number) => setActive((a) => (a + d + n) % n);
 
   useEffect(() => {
-    thumbs.current?.children[active]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    const el = thumbs.current?.children[active] as HTMLElement | undefined;
+    if (el && thumbs.current) thumbs.current.scrollTo({ left: el.offsetLeft - thumbs.current.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
   }, [active]);
 
   useEffect(() => {
@@ -42,16 +55,26 @@ const ImovelDetalhe = () => {
     return () => window.removeEventListener("keydown", k);
   });
 
-  const stats = p ? [
-    { icon: Building2, label: "Tipo", v: p.property_type },
-    { icon: Home, label: "Tipologia", v: p.typology },
-    { icon: Ruler, label: "Área", v: p.area },
-    { icon: Bath, label: "Casas de banho", v: p.bathrooms },
+  const url = typeof window !== "undefined" ? window.location.href : "";
+  const icons = p ? [
+    { icon: BedDouble, v: p.typology },
+    { icon: Bath, v: p.bathrooms && `${p.bathrooms} WC` },
+    { icon: Building2, v: p.property_type },
+    { icon: Ruler, v: p.area },
   ].filter((s) => s.v) : [];
+  const details = p ? [
+    ["Natureza", p.property_type], ["Tipologia", p.typology], ["Área", p.area],
+    ["Casas de banho", p.bathrooms], ["Localização", p.location], ["Preço", p.price],
+  ].filter(([, v]) => v) : [];
+
+  const submit = (e: React.FormEvent) => {
+    if (!agree) { e.preventDefault(); toast.error("Aceite a Política de Privacidade para enviar."); return; }
+    handleSubmit(e);
+  };
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-muted/40">
         <Header />
         <main className="pt-24">
           {loading ? <p className="text-muted-foreground py-32 text-center">A carregar...</p> : !p ? (
@@ -59,27 +82,29 @@ const ImovelDetalhe = () => {
           ) : (
             <>
               {n > 0 && (
-                <section className="bg-muted/40">
-                  <div className="relative container mx-auto px-0 md:px-6">
-                    <div className="relative aspect-[4/3] md:aspect-[16/9] max-h-[78vh] w-full overflow-hidden bg-muted">
+                <section>
+                  {/* Carousel with peek of next photo */}
+                  <div className="relative overflow-hidden">
+                    <div className="flex transition-transform duration-500 ease-out md:pl-[12%]"
+                      style={{ transform: `translateX(calc(-${active} * (var(--slide) + 10px)))`, ["--slide" as string]: "min(100vw, 76vw)" }}>
                       {p.photos.map((ph, i) => (
-                        <img key={ph.path} src={ph.url} alt={`${p.title} ${i + 1}`} loading={i === 0 ? "eager" : "lazy"}
-                          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} />
+                        <div key={ph.path} className="shrink-0 mr-[10px] w-screen md:w-[76vw] aspect-[4/3] md:aspect-auto md:h-[72vh] bg-muted cursor-pointer" onClick={() => setActive(i)}>
+                          <img src={ph.url} alt={`${p.title} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} className="w-full h-full object-cover" />
+                        </div>
                       ))}
-                      {n > 1 && (
-                        <>
-                          <button onClick={() => go(-1)} aria-label="Anterior" className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-background/80 text-navy flex items-center justify-center hover:bg-background"><ChevronLeft /></button>
-                          <button onClick={() => go(1)} aria-label="Seguinte" className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-background/80 text-navy flex items-center justify-center hover:bg-background"><ChevronRight /></button>
-                          <span className="absolute bottom-4 right-4 bg-navy/75 text-cream text-xs px-3 py-1">{active + 1} / {n}</span>
-                        </>
-                      )}
                     </div>
+                    {n > 1 && (
+                      <>
+                        <button onClick={() => go(-1)} aria-label="Anterior" className="absolute left-2 md:left-[13%] top-1/2 -translate-y-1/2 text-cream drop-shadow-lg p-2"><ChevronLeft size={44} strokeWidth={1} /></button>
+                        <button onClick={() => go(1)} aria-label="Seguinte" className="absolute right-2 md:right-[13%] top-1/2 -translate-y-1/2 text-cream drop-shadow-lg p-2"><ChevronRight size={44} strokeWidth={1} /></button>
+                      </>
+                    )}
                   </div>
                   {n > 1 && (
-                    <div ref={thumbs} className="flex gap-2 overflow-x-auto py-2 px-2 md:justify-center">
+                    <div ref={thumbs} className="flex gap-2.5 overflow-x-auto mt-2.5 scrollbar-none">
                       {p.photos.map((ph, i) => (
-                        <button key={ph.path} onClick={() => setActive(i)} className={`shrink-0 transition-opacity ${i === active ? "opacity-100 ring-2 ring-gold" : "opacity-60 hover:opacity-100"}`}>
-                          <img src={ph.url} alt="" loading="lazy" className="w-28 h-20 md:w-36 md:h-24 object-cover" />
+                        <button key={ph.path} onClick={() => setActive(i)} className={`shrink-0 transition-opacity ${i === active ? "opacity-100" : "opacity-50 hover:opacity-100"}`}>
+                          <img src={ph.url} alt="" loading="lazy" className="w-40 h-28 md:w-56 md:h-36 object-cover" />
                         </button>
                       ))}
                     </div>
@@ -87,39 +112,84 @@ const ImovelDetalhe = () => {
                 </section>
               )}
 
-              <div className="container mx-auto px-6 py-12 md:py-16 max-w-6xl">
-                <Link to="/imoveis" className="inline-flex items-center gap-1 text-sm text-navy/70 hover:text-gold mb-8 uppercase tracking-wider"><ArrowLeft size={16} /> Todos os imóveis</Link>
-                <div className="grid lg:grid-cols-3 gap-12">
-                  <div className="lg:col-span-2">
-                    {p.location && <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1 mb-3"><MapPin size={13} />{p.location}</p>}
-                    <h1 className="font-serif text-3xl md:text-5xl text-navy leading-tight mb-8">{p.title}</h1>
-                    {stats.length > 0 && (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-navy/10 mb-10">
-                        {stats.map(({ icon: I, label, v }) => (
-                          <div key={label} className="py-5 pr-4">
-                            <I size={20} className="text-gold mb-2" />
-                            <p className="text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
-                            <p className="text-navy font-medium">{v}</p>
+              {/* Title block */}
+              <section className="container mx-auto px-6 pt-14 pb-10 text-center">
+                <Link to="/imoveis" className="inline-flex items-center gap-1 text-xs text-navy/60 hover:text-gold mb-6 uppercase tracking-wider"><ArrowLeft size={14} /> Todos os imóveis</Link>
+                <h1 className="text-2xl md:text-4xl uppercase tracking-wide text-navy font-light max-w-5xl mx-auto leading-tight">{p.title}</h1>
+                {p.location && <p className="text-gold flex items-center justify-center gap-1 mt-4"><MapPin size={16} />{p.location}</p>}
+                <div className="flex items-center justify-center gap-4 mt-4 text-navy">
+                  <span>Venda</span>
+                  <span className="text-lg">{p.price || "Sob consulta"}</span>
+                  <span className="bg-gold text-navy rounded-full px-5 py-1 text-sm font-medium">Disponível</span>
+                </div>
+                {icons.length > 0 && (
+                  <div className="flex flex-wrap justify-center gap-10 md:gap-14 mt-10">
+                    {icons.map(({ icon: I, v }, i) => (
+                      <div key={i} className="flex flex-col items-center gap-3">
+                        <I size={40} strokeWidth={1} className="text-navy/70" />
+                        <span className="text-sm font-semibold text-navy">{v}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <section className="container mx-auto px-6 pb-20 max-w-7xl grid lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2 space-y-6">
+                  {p.description && (
+                    <div className="bg-background border border-navy/10 p-6 md:p-8">
+                      <h2 className="text-2xl font-semibold text-navy mb-5">Descrição do Imóvel</h2>
+                      <p className="text-navy/80 whitespace-pre-line leading-relaxed">{p.description}</p>
+                    </div>
+                  )}
+                  {details.length > 0 && (
+                    <div className="bg-background border border-navy/10 p-6 md:p-8">
+                      <h2 className="text-2xl font-semibold text-navy mb-5">Detalhes do Imóvel</h2>
+                      <dl className="grid sm:grid-cols-2 gap-x-12">
+                        {details.map(([k, v]) => (
+                          <div key={k} className="flex justify-between py-4 border-b border-navy/10">
+                            <dt className="text-navy/70">{k}</dt><dd className="font-semibold text-navy text-right">{v}</dd>
                           </div>
                         ))}
-                      </div>
-                    )}
-                    {p.description && (
-                      <>
-                        <h2 className="font-serif text-2xl text-gold mb-4">Descrição</h2>
-                        <p className="text-foreground/80 whitespace-pre-line leading-relaxed text-[15px]">{p.description}</p>
-                      </>
-                    )}
-                  </div>
-                  <aside className="lg:sticky lg:top-28 h-fit border border-navy/10 p-8">
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Preço</p>
-                    <p className="font-serif text-3xl text-navy mb-6">{p.price || "Sob consulta"}</p>
-                    <p className="text-sm text-muted-foreground mb-6">Interessado neste imóvel? Fale com a Patrícia Fava para mais informações ou para agendar uma visita.</p>
-                    <Button asChild variant="navy" className="w-full mb-3 h-12 rounded-full"><a href="tel:+351924070017"><Phone size={16} className="mr-2" />+351 924 070 017</a></Button>
-                    <Button asChild variant="outline" className="w-full h-12 rounded-full"><Link to="/contacto">Pedir informações</Link></Button>
-                  </aside>
+                      </dl>
+                    </div>
+                  )}
                 </div>
-              </div>
+
+                <aside className="space-y-6 lg:sticky lg:top-28 h-fit">
+                  <div className="bg-background border border-navy/10 p-6">
+                    <div className="flex items-baseline justify-between border-b border-navy pb-3">
+                      <h3 className="font-serif text-3xl text-gold">Preço</h3><span className="text-sm text-navy">Venda</span>
+                    </div>
+                    <div className="flex justify-between py-4 text-sm"><span className="text-navy/80">Preço do Imóvel</span><span className="font-semibold text-navy">{p.price || "Sob consulta"}</span></div>
+                    <a href="tel:+351924070017" className="flex items-center justify-center gap-2 h-12 rounded-full bg-navy text-cream text-sm hover:bg-navy/90"><Phone size={16} />+351 924 070 017</a>
+                  </div>
+
+                  <form onSubmit={submit} className="bg-background border border-navy/10 p-6 space-y-3">
+                    <h3 className="font-serif text-3xl text-gold mb-4">Pedido de Contacto</h3>
+                    <input name="firstName" value={formData.firstName} onChange={handleChange} required maxLength={100} placeholder="Nome*" className={pill} />
+                    <input name="email" type="email" value={formData.email} onChange={handleChange} required maxLength={255} placeholder="Email*" className={pill} />
+                    <input name="phone" value={formData.phone} onChange={handleChange} required maxLength={30} placeholder="Telefone*" className={pill} />
+                    <textarea name="message" value={formData.message} onChange={handleChange} required maxLength={1000} rows={4} placeholder="Mensagem*" className={`${pill} h-auto py-3 rounded-3xl resize-none`} />
+                    <label className="flex gap-2 text-xs text-navy/70 items-start">
+                      <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5" />
+                      <span>Declaro que li e aceito a <Link to="/privacidade" className="text-gold underline">Política de Privacidade</Link>.</span>
+                    </label>
+                    <button type="submit" disabled={isSubmitting} className="w-full h-12 rounded-full bg-gold text-navy font-medium hover:bg-gold/90 disabled:opacity-60">
+                      {isSubmitting ? "A enviar..." : "Enviar"}
+                    </button>
+                  </form>
+
+                  <div className="px-2">
+                    <p className="text-xs text-navy/60 mb-2">Partilhar</p>
+                    <div className="flex gap-4 text-navy/50">
+                      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-navy"><Facebook /></a>
+                      <a href={`https://wa.me/?text=${encodeURIComponent(`${p.title} ${url}`)}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-navy"><MessageCircle /></a>
+                      <button onClick={() => { navigator.clipboard.writeText(url); toast.success("Link copiado!"); }} aria-label="Copiar link" className="hover:text-navy"><Link2 /></button>
+                    </div>
+                  </div>
+                </aside>
+              </section>
             </>
           )}
         </main>
