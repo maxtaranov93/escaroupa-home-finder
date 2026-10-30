@@ -22,7 +22,9 @@ const ImovelDetalhe = () => {
   const [loading, setLoading] = useState(true);
   const [active, setActive] = useState(0);
   const thumbs = useRef<HTMLDivElement>(null);
-  const { formData, setFormData, isSubmitting, handleChange, handleSubmit } = useContactForm() as ReturnType<typeof useContactForm> & { setFormData?: never };
+  const { formData, isSubmitting, handleChange, handleSubmit } = useContactForm();
+  const track = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState(0);
   const [agree, setAgree] = useState(false);
 
   useEffect(() => {
@@ -55,6 +57,17 @@ const ImovelDetalhe = () => {
     return () => window.removeEventListener("keydown", k);
   });
 
+  useEffect(() => {
+    const calc = () => {
+      const el = track.current?.children[active] as HTMLElement | undefined;
+      const first = track.current?.children[0] as HTMLElement | undefined;
+      if (el && first) setOffset(el.offsetLeft - first.offsetLeft);
+    };
+    calc();
+    window.addEventListener("resize", calc);
+    return () => window.removeEventListener("resize", calc);
+  }, [active, n]);
+
   const url = typeof window !== "undefined" ? window.location.href : "";
   const icons = p ? [
     { icon: BedDouble, v: p.typology },
@@ -85,8 +98,8 @@ const ImovelDetalhe = () => {
                 <section>
                   {/* Carousel with peek of next photo */}
                   <div className="relative overflow-hidden">
-                    <div className="flex transition-transform duration-500 ease-out md:pl-[12%]"
-                      style={{ transform: `translateX(calc(-${active} * (var(--slide) + 10px)))`, ["--slide" as string]: "min(100vw, 76vw)" }}>
+                    <div ref={track} className="flex transition-transform duration-500 ease-out md:pl-[12%]"
+                      style={{ transform: `translateX(-${offset}px)` }}>
                       {p.photos.map((ph, i) => (
                         <div key={ph.path} className="shrink-0 mr-[10px] w-screen md:w-[76vw] aspect-[4/3] md:aspect-auto md:h-[72vh] bg-muted cursor-pointer" onClick={() => setActive(i)}>
                           <img src={ph.url} alt={`${p.title} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} className="w-full h-full object-cover" />
