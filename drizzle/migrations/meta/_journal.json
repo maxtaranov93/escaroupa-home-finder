@@ -8,6 +8,13 @@
       "when": 1791474075413,
       "tag": "0000_create_properties",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793391017289,
+      "tag": "0001_properties_public_type",
+      "breakpoints": true
     }
   ]
 }

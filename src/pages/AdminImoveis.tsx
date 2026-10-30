@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Copy, LogOut, Trash2, Upload, Home, Newspaper, X, Pencil } from "lucide-react";
+import { PROPERTY_TYPES } from "@/lib/propertyTypes";
 import favaDoLarLogo from "@/assets/fava-do-lar-logo.svg";
 
 type Photo = { path: string; url: string };
@@ -21,13 +22,14 @@ interface Property {
   bedrooms: string | null;
   bathrooms: string | null;
   remax_url: string | null;
+  property_type: string | null;
   photos: Photo[];
   created_at: string;
 }
 
 const BUCKET = "property-photos";
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
-const empty = { title: "", description: "", price: "", location: "", typology: "", area: "", bedrooms: "", bathrooms: "", remax_url: "" };
+const empty = { title: "", property_type: "", description: "", price: "", location: "", typology: "", area: "", bathrooms: "", remax_url: "" };
 type Form = typeof empty;
 
 const AdminImoveis = () => {
@@ -54,7 +56,7 @@ const AdminImoveis = () => {
     if (data) setItems(data as unknown as Property[]);
   };
 
-  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const handleFiles = async (files: FileList | null) => {
@@ -102,8 +104,8 @@ const AdminImoveis = () => {
   const startEdit = (p: Property) => {
     setEditingId(p.id);
     setForm({
-      title: p.title, description: p.description || "", price: p.price || "", location: p.location || "",
-      typology: p.typology || "", area: p.area || "", bedrooms: p.bedrooms || "", bathrooms: p.bathrooms || "",
+      title: p.title, property_type: p.property_type || "", description: p.description || "", price: p.price || "", location: p.location || "",
+      typology: p.typology || "", area: p.area || "", bathrooms: p.bathrooms || "",
       remax_url: p.remax_url || "",
     });
     setPhotos(p.photos || []);
@@ -121,16 +123,18 @@ const AdminImoveis = () => {
   const buildText = (p: Property) => {
     const lines = [
       p.title,
-      [p.typology, p.location].filter(Boolean).join(" · "),
+      [p.property_type, p.typology, p.location].filter(Boolean).join(" · "),
       p.price && `Preço: ${p.price}`,
       p.area && `Área: ${p.area}`,
-      (p.bedrooms || p.bathrooms) && [p.bedrooms && `${p.bedrooms} quartos`, p.bathrooms && `${p.bathrooms} WC`].filter(Boolean).join(" · "),
+      p.bathrooms && `${p.bathrooms} WC`,
       p.description && `\n${p.description}`,
-      p.remax_url && `\nLink Remax: ${p.remax_url}`,
+      `\nVer imóvel: ${siteUrl(p)}`,
       `\nFotografias:\n${(p.photos || []).map((x, i) => `${i + 1}. ${x.url}`).join("\n")}`,
     ];
     return lines.filter(Boolean).join("\n");
   };
+
+  const siteUrl = (p: Property) => `${window.location.origin}/imoveis/${p.id}`;
 
   const copy = async (text: string, msg: string) => {
     await navigator.clipboard.writeText(text);
@@ -165,13 +169,18 @@ const AdminImoveis = () => {
 
           <form onSubmit={handleSave} className="bg-background rounded-xl border border-border/20 p-6 shadow-sm space-y-4">
             <div><Label>Título *</Label><Input value={form.title} onChange={set("title")} required className="mt-1" placeholder="Ex: Moradia T3 com piscina" /></div>
+            <div><Label>Tipo de imóvel</Label>
+              <select value={form.property_type} onChange={set("property_type")} className="mt-1 w-full h-10 rounded-md border border-input bg-background px-3 text-sm">
+                <option value="">Escolher...</option>
+                {PROPERTY_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
             <div><Label>Descrição</Label><Textarea value={form.description} onChange={set("description")} rows={5} className="mt-1" /></div>
             <div className="grid grid-cols-2 gap-4">
               <div><Label>Preço</Label><Input value={form.price} onChange={set("price")} className="mt-1" placeholder="350.000 €" /></div>
               <div><Label>Localização</Label><Input value={form.location} onChange={set("location")} className="mt-1" placeholder="Portimão" /></div>
               <div><Label>Tipologia</Label><Input value={form.typology} onChange={set("typology")} className="mt-1" placeholder="T3" /></div>
               <div><Label>Área</Label><Input value={form.area} onChange={set("area")} className="mt-1" placeholder="150 m²" /></div>
-              <div><Label>Quartos</Label><Input value={form.bedrooms} onChange={set("bedrooms")} className="mt-1" /></div>
               <div><Label>Casas de banho</Label><Input value={form.bathrooms} onChange={set("bathrooms")} className="mt-1" /></div>
             </div>
             <div><Label>Link Remax original</Label><Input value={form.remax_url} onChange={set("remax_url")} className="mt-1" placeholder="https://remax.pt/..." /></div>
@@ -216,7 +225,7 @@ const AdminImoveis = () => {
                   {p.photos?.[0] && <img src={p.photos[0].url} alt="" className="w-24 h-20 object-cover rounded-lg shrink-0" />}
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-foreground truncate">{p.title}</p>
-                    <p className="text-sm text-muted-foreground truncate">{[p.typology, p.location, p.price].filter(Boolean).join(" · ")}</p>
+                    <p className="text-sm text-muted-foreground truncate">{[p.property_type, p.typology, p.location, p.price].filter(Boolean).join(" · ")}</p>
                     <p className="text-xs text-muted-foreground mt-1">{p.photos?.length || 0} fotografias</p>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-1 shrink-0">
@@ -225,6 +234,9 @@ const AdminImoveis = () => {
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => copy((p.photos || []).map((x) => x.url).join("\n"), "Links das fotos copiados!")}>
                       Só links
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={() => copy(siteUrl(p), "Link do imóvel copiado!")}>
+                      Link do site
                     </Button>
                     <div className="flex">
                       <Button size="icon" variant="ghost" onClick={() => startEdit(p)}><Pencil size={16} /></Button>

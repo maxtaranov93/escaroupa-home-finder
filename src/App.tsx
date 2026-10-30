@@ -16,6 +16,8 @@ import Login from "./pages/Login";
 import AdminNoticiario from "./pages/AdminNoticiario";
 import AdminImoveis from "./pages/AdminImoveis";
 import NotFound from "./pages/NotFound";
+import Imoveis from "./pages/Imoveis";
+import ImovelDetalhe from "./pages/ImovelDetalhe";
 import FloatingActions from "./components/FloatingActions";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -33,6 +35,8 @@ const AnimatedRoutes = () => {
         <Route path="/avaliar-imovel" element={<AvaliarImovel />} />
         <Route path="/trabalha-comigo" element={<TrabalhaComigo />} />
         <Route path="/noticiario" element={<Noticiario />} />
+        <Route path="/imoveis" element={<Imoveis />} />
+        <Route path="/imoveis/:id" element={<ImovelDetalhe />} />
         <Route path="/privacidade" element={<PoliticaPrivacidade />} />
         <Route path="/termos" element={<TermosUtilizacao />} />
         <Route path="/login" element={<Login />} />
