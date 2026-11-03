@@ -46,12 +46,15 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { firstName, lastName, email, phone, type, message }: ContactEmailRequest = await req.json();
+    const body: ContactEmailRequest = await req.json();
+    const { firstName, email, phone, message } = body;
+    const lastName = body.lastName || "";
+    const type = body.type || "Contacto";
 
     console.log("Received contact form submission from:", email);
 
     // Validate required fields
-    if (!firstName || !lastName || !email || !phone || !type) {
+    if (!firstName || !email || !phone) {
       console.error("Missing required fields");
       return new Response(
         JSON.stringify({ error: "Campos obrigatórios em falta" }),

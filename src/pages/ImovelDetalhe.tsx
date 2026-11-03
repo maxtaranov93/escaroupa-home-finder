@@ -187,7 +187,7 @@ const ImovelDetalhe = () => {
                     <textarea name="message" value={formData.message} onChange={handleChange} required maxLength={1000} rows={4} placeholder="Mensagem*" className={`${pill} h-auto py-3 rounded-3xl resize-none`} />
                     <label className="flex gap-2 text-xs text-navy/70 items-start">
                       <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5" />
-                      <span>Declaro que li e aceito a <Link to="/privacidade" className="text-primary underline">Política de Privacidade</Link>.</span>
+                      <span>Declaro que li e aceito a <a href="https://remax.pt/pt/institucional/politicaprivacidade" target="_blank" rel="noopener noreferrer" className="text-primary underline">Política de Privacidade</a>.</span>
                     </label>
                     <button type="submit" disabled={isSubmitting} className="w-full h-12 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 disabled:opacity-60">
                       {isSubmitting ? "A enviar..." : "Enviar"}
