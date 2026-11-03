@@ -97,7 +97,7 @@ const handler = async (req: Request): Promise<Response> => {
     const safePhone = escapeHtml(phone.slice(0, 30));
     const safeMessage = sanitizeMessage(message);
 
-    const typeLabel = type === "comprar" ? "Comprar" : type === "vender" ? "Vender" : type === "Avaliação de Imóvel" ? "Avaliação de Imóvel" : "Ambos";
+    const typeLabel = type === "comprar" ? "Comprar" : type === "vender" ? "Vender" : type === "Avaliação de Imóvel" ? "Avaliação de Imóvel" : type === "Interesse em imóvel" ? "Interesse em imóvel" : type === "ambos" ? "Ambos" : type;
 
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
