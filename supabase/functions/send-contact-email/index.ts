@@ -46,12 +46,15 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { firstName, lastName, email, phone, type, message }: ContactEmailRequest = await req.json();
+    const body: ContactEmailRequest = await req.json();
+    const { firstName, email, phone, message } = body;
+    const lastName = body.lastName || "";
+    const type = body.type || "Contacto";
 
     console.log("Received contact form submission from:", email);
 
     // Validate required fields
-    if (!firstName || !lastName || !email || !phone || !type) {
+    if (!firstName || !email || !phone) {
       console.error("Missing required fields");
       return new Response(
         JSON.stringify({ error: "Campos obrigatórios em falta" }),
@@ -94,7 +97,7 @@ const handler = async (req: Request): Promise<Response> => {
     const safePhone = escapeHtml(phone.slice(0, 30));
     const safeMessage = sanitizeMessage(message);
 
-    const typeLabel = type === "comprar" ? "Comprar" : type === "vender" ? "Vender" : type === "Avaliação de Imóvel" ? "Avaliação de Imóvel" : "Ambos";
+    const typeLabel = type === "comprar" ? "Comprar" : type === "vender" ? "Vender" : type === "Avaliação de Imóvel" ? "Avaliação de Imóvel" : type === "Interesse em imóvel" ? "Interesse em imóvel" : type === "ambos" ? "Ambos" : type;
 
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
