@@ -23,13 +23,14 @@ export type Database = {
           description: string | null
           id: string
           location: string | null
-          photos: Json
+          photos: NonNullable<Json>
           price: string | null
           property_type: string | null
           remax_url: string | null
           title: string
           typology: string | null
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           bathrooms?: string | null
@@ -38,7 +39,7 @@ export type Database = {
           description?: string | null
           id?: string
           location?: string | null
-          photos?: Json
+          photos?: NonNullable<Json>
           price?: string | null
           property_type?: string | null
           remax_url?: string | null
@@ -53,7 +54,7 @@ export type Database = {
           description?: string | null
           id?: string
           location?: string | null
-          photos?: Json
+          photos?: NonNullable<Json>
           price?: string | null
           property_type?: string | null
           remax_url?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -92,6 +94,7 @@ export type Database = {
           title: string | null
           youtube_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
